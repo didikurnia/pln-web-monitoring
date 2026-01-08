@@ -199,7 +199,7 @@ export default function IndonesiaMap({ selectedRegion, onRegionClick }) {
           onEachFeature={onEachFeature}
         />
         {/* Region markers */}
-        <Marker position={[-6.15, 106.6]} icon={createCustomIcon('#06b6d4')}>
+        <Marker position={[-6.15, 106.6]} icon={createCustomIcon('#facc15')}>
           <Popup>
             <strong className="text-primary">UP2B JAKBAR</strong>
           </Popup>
@@ -219,7 +219,7 @@ export default function IndonesiaMap({ selectedRegion, onRegionClick }) {
             <strong className="text-primary">UP2B JATIM</strong>
           </Popup>
         </Marker>
-        <Marker position={[-8.4, 115.2]} icon={createCustomIcon('#06b6d4')}>
+        <Marker position={[-8.4, 115.2]} icon={createCustomIcon('#22c55e')}>
           <Popup>
             <strong className="text-primary">UP2B BALI</strong>
           </Popup>
