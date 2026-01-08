@@ -11,7 +11,7 @@ import {
   Zap
 } from 'lucide-react';
 
-export default function Sidebar({ activeView, setActiveView, collapsed, setCollapsed }) {
+export default function Sidebar({ activeView, setActiveView, collapsed, setCollapsed, onLogout }) {
   const menuItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, section: null },
     { id: 'configuration', label: 'Configuration', icon: Settings, section: 'MANAGEMENT' },
@@ -72,10 +72,14 @@ export default function Sidebar({ activeView, setActiveView, collapsed, setColla
 
       {/* Logout */}
       <div className="p-3 border-t border-border">
-        <button className="sidebar-item w-full" title={collapsed ? 'Logout' : ''}>
-          <LogOut className="w-5 h-5 text-muted-foreground" />
+        <button 
+          onClick={onLogout}
+          className="sidebar-item w-full hover:bg-danger/10 hover:text-danger transition-colors" 
+          title={collapsed ? 'Logout' : ''}
+        >
+          <LogOut className="w-5 h-5" />
           {!collapsed && (
-            <span className="text-sm font-medium text-muted-foreground">Logout</span>
+            <span className="text-sm font-medium">Logout</span>
           )}
         </button>
       </div>

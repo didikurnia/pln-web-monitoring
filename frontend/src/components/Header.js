@@ -5,7 +5,7 @@ import { Button } from './ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { Badge } from './ui/badge';
 
-export default function Header() {
+export default function Header({ currentUser }) {
   return (
     <header className="flex items-center justify-between px-6 py-4 bg-card border-b border-border">
       <div className="flex items-center gap-4 flex-1">
@@ -34,10 +34,14 @@ export default function Header() {
         <div className="flex items-center gap-3 pl-4 border-l border-border">
           <Avatar className="w-9 h-9">
             <AvatarImage src="/avatar-placeholder.png" />
-            <AvatarFallback className="bg-primary text-primary-foreground">JU</AvatarFallback>
+            <AvatarFallback className="bg-primary text-primary-foreground">
+              {currentUser?.username ? currentUser.username.substring(0, 2).toUpperCase() : 'JU'}
+            </AvatarFallback>
           </Avatar>
           <div className="flex flex-col">
-            <span className="text-sm font-semibold text-foreground">Julio</span>
+            <span className="text-sm font-semibold text-foreground">
+              {currentUser?.username || 'Julio'}
+            </span>
             <span className="text-xs text-muted-foreground">Engineer</span>
           </div>
           <ChevronDown className="w-4 h-4 text-muted-foreground" />
