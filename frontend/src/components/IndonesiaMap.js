@@ -132,11 +132,15 @@ export default function IndonesiaMap({ selectedRegion, onRegionClick }) {
   };
 
   const getRegionStyle = (feature) => {
-    const status = feature.properties.status;
-    let fillColor = '#06b6d4'; // cyan for active
+    const code = feature.properties.code;
+    let fillColor = '#06b6d4'; // cyan for default
     
-    if (status === 'warning') fillColor = '#facc15'; // yellow
-    else if (status === 'danger') fillColor = '#f87171'; // red
+    // Match colors with the legend
+    if (code === 'JAKBAR') fillColor = '#facc15'; // yellow
+    else if (code === 'JABAR') fillColor = '#d946ef'; // pink/magenta
+    else if (code === 'JATENG') fillColor = '#06b6d4'; // cyan
+    else if (code === 'JATIM') fillColor = '#06b6d4'; // cyan
+    else if (code === 'BALI') fillColor = '#22c55e'; // green
     
     return {
       fillColor: fillColor,
