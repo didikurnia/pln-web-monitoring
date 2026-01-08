@@ -1,75 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import 'leaflet/dist/leaflet.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 body {
     margin: 0;
-    font-family:
-        -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
-        "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
-        sans-serif;
+    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
 code {
-    font-family:
-        source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+    font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
 }
 
 @layer base {
     :root {
-        --background: 0 0% 100%;
-        --foreground: 0 0% 3.9%;
-        --card: 0 0% 100%;
-        --card-foreground: 0 0% 3.9%;
-        --popover: 0 0% 100%;
-        --popover-foreground: 0 0% 3.9%;
-        --primary: 0 0% 9%;
-        --primary-foreground: 0 0% 98%;
-        --secondary: 0 0% 96.1%;
-        --secondary-foreground: 0 0% 9%;
-        --muted: 0 0% 96.1%;
-        --muted-foreground: 0 0% 45.1%;
-        --accent: 0 0% 96.1%;
-        --accent-foreground: 0 0% 9%;
-        --destructive: 0 84.2% 60.2%;
-        --destructive-foreground: 0 0% 98%;
-        --border: 0 0% 89.8%;
-        --input: 0 0% 89.8%;
-        --ring: 0 0% 3.9%;
-        --chart-1: 12 76% 61%;
-        --chart-2: 173 58% 39%;
-        --chart-3: 197 37% 24%;
-        --chart-4: 43 74% 66%;
-        --chart-5: 27 87% 67%;
-        --radius: 0.5rem;
-    }
-    .dark {
-        --background: 0 0% 3.9%;
-        --foreground: 0 0% 98%;
-        --card: 0 0% 3.9%;
-        --card-foreground: 0 0% 98%;
-        --popover: 0 0% 3.9%;
-        --popover-foreground: 0 0% 98%;
-        --primary: 0 0% 98%;
-        --primary-foreground: 0 0% 9%;
-        --secondary: 0 0% 14.9%;
-        --secondary-foreground: 0 0% 98%;
-        --muted: 0 0% 14.9%;
-        --muted-foreground: 0 0% 63.9%;
-        --accent: 0 0% 14.9%;
-        --accent-foreground: 0 0% 98%;
-        --destructive: 0 62.8% 30.6%;
-        --destructive-foreground: 0 0% 98%;
-        --border: 0 0% 14.9%;
-        --input: 0 0% 14.9%;
-        --ring: 0 0% 83.1%;
-        --chart-1: 220 70% 50%;
-        --chart-2: 160 60% 45%;
-        --chart-3: 30 80% 55%;
+        --background: 222 47% 6%;
+        --foreground: 210 20% 98%;
+        --card: 222 40% 8%;
+        --card-foreground: 210 20% 98%;
+        --card-elevated: 222 35% 10%;
+        --popover: 222 40% 8%;
+        --popover-foreground: 210 20% 98%;
+        --primary: 186 100% 42%;
+        --primary-foreground: 222 47% 6%;
+        --primary-glow: 186 90% 55%;
+        --secondary: 142 76% 36%;
+        --secondary-foreground: 210 20% 98%;
+        --success: 142 76% 48%;
+        --warning: 45 93% 58%;
+        --danger: 0 72% 58%;
+        --muted: 215 16% 25%;
+        --muted-foreground: 217 10% 64%;
+        --accent: 186 100% 42%;
+        --accent-foreground: 222 47% 6%;
+        --destructive: 0 72% 58%;
+        --destructive-foreground: 210 20% 98%;
+        --border: 215 16% 18%;
+        --input: 215 16% 18%;
+        --ring: 186 100% 42%;
+        --sidebar: 222 45% 7%;
+        --sidebar-hover: 222 35% 10%;
+        --sidebar-active: 222 35% 12%;
+        --chart-1: 186 100% 42%;
+        --chart-2: 142 76% 48%;
+        --chart-3: 45 93% 58%;
         --chart-4: 280 65% 60%;
         --chart-5: 340 75% 55%;
+        --radius: 0.5rem;
+        --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.35);
+        --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.35), 0 2px 4px -1px rgba(0, 0, 0, 0.25);
+        --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+        --shadow-glow: 0 0 20px rgba(6, 182, 212, 0.3);
+        --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 }
 
@@ -80,6 +66,90 @@ code {
     body {
         @apply bg-background text-foreground;
     }
+    html, body, #root {
+        height: 100%;
+        overflow: hidden;
+    }
+}
+
+@layer components {
+    .metric-card {
+        @apply bg-card-elevated border border-border rounded-lg p-4 transition-all duration-300;
+        box-shadow: var(--shadow-md);
+    }
+    
+    .metric-card:hover {
+        @apply border-primary/40;
+        box-shadow: var(--shadow-lg), var(--shadow-glow);
+        transform: translateY(-2px);
+    }
+    
+    .sidebar-item {
+        @apply flex items-center gap-3 px-4 py-3 rounded-lg cursor-pointer transition-all;
+        transition-duration: 200ms;
+    }
+    
+    .sidebar-item:hover {
+        @apply bg-sidebar-hover;
+    }
+    
+    .sidebar-item.active {
+        @apply bg-sidebar-active border-l-2 border-primary;
+    }
+    
+    .status-badge {
+        @apply px-3 py-1 rounded-full text-xs font-medium inline-flex items-center gap-1;
+    }
+    
+    .status-badge.success {
+        @apply bg-success/20 text-success;
+    }
+    
+    .status-badge.warning {
+        @apply bg-warning/20 text-warning;
+    }
+    
+    .status-badge.danger {
+        @apply bg-danger/20 text-danger;
+    }
+}
+
+.leaflet-container {
+    background: hsl(var(--card));
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.leaflet-popup-content-wrapper {
+    background: hsl(var(--card-elevated));
+    color: hsl(var(--foreground));
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+}
+
+.leaflet-popup-tip {
+    background: hsl(var(--card-elevated));
+}
+
+.scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted)) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted));
+    border-radius: 3px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
 }
 
 @layer base {
