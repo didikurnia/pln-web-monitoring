@@ -49,9 +49,9 @@ export default function Login({ onLogin }) {
           {/* Header with Logo */}
           <div className="text-center space-y-4">
             <div className="inline-flex items-center justify-center mb-4 relative group">
-              <div className="absolute inset-0 bg-warning/20 rounded-2xl blur-2xl group-hover:blur-3xl transition-all"></div>
+              <div className="absolute inset-0 bg-primary/20 rounded-2xl blur-2xl group-hover:blur-3xl transition-all"></div>
               <img 
-                src="https://customer-assets.emergentagent.com/job_b5a5c34d-2c0e-40f7-ac95-2483b31b4bae/artifacts/ihceuqti_Logo_PLN.png"
+                src="https://customer-assets.emergentagent.com/job_b5a5c34d-2c0e-40f7-ac95-2483b31b4bae/artifacts/y0tmy44u_Logo_Only_PLN.png"
                 alt="PLN Logo"
                 className="w-32 h-32 object-contain relative z-10"
               />
