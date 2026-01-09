@@ -3,7 +3,7 @@ import { Input } from '../components/ui/input';
 import { Button } from '../components/ui/button';
 import { Label } from '../components/ui/label';
 import { Checkbox } from '../components/ui/checkbox';
-import { Zap, Eye, EyeOff, ShieldCheck } from 'lucide-react';
+import { Eye, EyeOff, ShieldCheck } from 'lucide-react';
 import { toast } from 'sonner';
 
 export default function Login({ onLogin }) {
@@ -48,9 +48,13 @@ export default function Login({ onLogin }) {
         <div className="bg-card-elevated/80 backdrop-blur-xl border border-border rounded-2xl shadow-2xl p-8 space-y-6">
           {/* Header with Logo */}
           <div className="text-center space-y-4">
-            <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-warning to-warning/70 rounded-2xl shadow-lg mb-2 relative group">
-              <Zap className="w-10 h-10 text-background" />
-              <div className="absolute inset-0 bg-warning/20 rounded-2xl blur-xl group-hover:blur-2xl transition-all"></div>
+            <div className="inline-flex items-center justify-center mb-4 relative group">
+              <div className="absolute inset-0 bg-warning/20 rounded-2xl blur-2xl group-hover:blur-3xl transition-all"></div>
+              <img 
+                src="https://customer-assets.emergentagent.com/job_b5a5c34d-2c0e-40f7-ac95-2483b31b4bae/artifacts/ihceuqti_Logo_PLN.png"
+                alt="PLN Logo"
+                className="w-32 h-32 object-contain relative z-10"
+              />
             </div>
             
             <div>
