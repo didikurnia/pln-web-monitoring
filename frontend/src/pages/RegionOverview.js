@@ -12,7 +12,6 @@ export default function RegionOverview({ region, onBack }) {
 
   // Generate mock data
   useEffect(() => {
-    // Current data
     const current = [
       { time: '00:00', current: 800 },
       { time: '04:00', current: 950 },
@@ -24,7 +23,6 @@ export default function RegionOverview({ region, onBack }) {
     ];
     setCurrentData(current);
 
-    // Frequency data
     const frequency = [
       { time: '00:00', frequency: 49.95 },
       { time: '04:00', frequency: 50.02 },
@@ -36,7 +34,6 @@ export default function RegionOverview({ region, onBack }) {
     ];
     setFrequencyData(frequency);
 
-    // Load data - region specific
     const baseLoad = region?.code === 'BALI' ? 800 : region?.code === 'JATENG' ? 2000 : region?.code === 'JAKBAN' ? 2300 : 2800;
     const load = [
       { time: '00:00', load: baseLoad * 0.7, target: baseLoad },
@@ -49,7 +46,6 @@ export default function RegionOverview({ region, onBack }) {
     ];
     setLoadData(load);
 
-    // Power Generation data
     const basePower = region?.code === 'BALI' ? 1000 : region?.code === 'JATENG' ? 2400 : region?.code === 'JAKBAN' ? 3000 : 3200;
     const power = [
       { time: '00:00', generation: basePower * 0.75, capacity: basePower * 1.2 },
@@ -63,38 +59,43 @@ export default function RegionOverview({ region, onBack }) {
     setPowerGenData(power);
   }, [region]);
 
-  // Region-specific data
+  // Region-specific data with UP2B naming
   const regionData = {
     JAKBAN: {
-      title: 'Jakarta & Banten Overview',
+      title: 'UP2B JAKBAN',
+      subtitle: 'Jakarta & Banten Region',
       frequency: '50',
       load: '2,500',
       powerGen: '3,250',
       currentValue: '1,250',
     },
     JABAR: {
-      title: 'West Java Overview',
+      title: 'UP2B JABAR',
+      subtitle: 'West Java Region',
       frequency: '50',
       load: '3,100',
       powerGen: '3,450',
       currentValue: '1,450',
     },
     JATENG: {
-      title: 'Central Java Overview',
+      title: 'UP2B JATENG',
+      subtitle: 'Central Java Region',
       frequency: '50',
       load: '2,200',
       powerGen: '2,580',
       currentValue: '980',
     },
     JATIM: {
-      title: 'East Java Overview',
+      title: 'UP2B JATIM',
+      subtitle: 'East Java Region',
       frequency: '50',
       load: '3,800',
       powerGen: '4,100',
       currentValue: '1,680',
     },
     BALI: {
-      title: 'Bali Overview',
+      title: 'UP2B BALI',
+      subtitle: 'Bali Region',
       frequency: '50',
       load: '980',
       powerGen: '1,120',
