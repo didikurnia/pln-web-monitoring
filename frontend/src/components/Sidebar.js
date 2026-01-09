@@ -8,7 +8,9 @@ import {
   Bell, 
   AlertTriangle,
   LogOut,
-  Zap
+  Zap,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 
 export default function Sidebar({ activeView, setActiveView, collapsed, setCollapsed, onLogout }) {
@@ -25,14 +27,27 @@ export default function Sidebar({ activeView, setActiveView, collapsed, setColla
   let currentSection = null;
 
   return (
-    <aside className="flex flex-col bg-sidebar border-r border-border" style={{ width: collapsed ? '80px' : '240px', transition: 'width 0.3s ease' }}>
+    <aside className="flex flex-col bg-sidebar border-r border-border relative" style={{ width: collapsed ? '80px' : '240px', transition: 'width 0.3s ease' }}>
+      {/* Toggle Button */}
+      <button
+        onClick={() => setCollapsed(!collapsed)}
+        className="absolute -right-3 top-20 z-50 w-6 h-6 bg-card-elevated border border-border rounded-full flex items-center justify-center hover:bg-primary hover:border-primary hover:text-primary-foreground transition-all shadow-lg"
+        title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+      >
+        {collapsed ? (
+          <ChevronRight className="w-4 h-4" />
+        ) : (
+          <ChevronLeft className="w-4 h-4" />
+        )}
+      </button>
+
       {/* Logo */}
       <div className="flex items-center gap-3 p-6 border-b border-border">
-        <div className="w-10 h-10 bg-warning rounded flex items-center justify-center font-bold text-xl text-background">
+        <div className="w-10 h-10 bg-warning rounded flex items-center justify-center font-bold text-xl text-background flex-shrink-0">
           <Zap className="w-6 h-6" />
         </div>
         {!collapsed && (
-          <span className="text-xl font-bold text-primary">PLN</span>
+          <span className="text-xl font-bold text-primary whitespace-nowrap">PLN</span>
         )}
       </div>
 
@@ -53,14 +68,17 @@ export default function Sidebar({ activeView, setActiveView, collapsed, setColla
                   </span>
                 </div>
               )}
+              {showSection && collapsed && (
+                <div className="w-full h-px bg-border my-2"></div>
+              )}
               <button
                 onClick={() => setActiveView(item.id)}
-                className={`sidebar-item w-full ${activeView === item.id ? 'active' : ''}`}
+                className={`sidebar-item w-full ${activeView === item.id ? 'active' : ''} ${collapsed ? 'justify-center' : ''}`}
                 title={collapsed ? item.label : ''}
               >
-                <item.icon className={`w-5 h-5 ${activeView === item.id ? 'text-primary' : 'text-muted-foreground'}`} />
+                <item.icon className={`w-5 h-5 flex-shrink-0 ${activeView === item.id ? 'text-primary' : 'text-muted-foreground'}`} />
                 {!collapsed && (
-                  <span className={`text-sm font-medium ${activeView === item.id ? 'text-foreground' : 'text-muted-foreground'}`}>
+                  <span className={`text-sm font-medium whitespace-nowrap ${activeView === item.id ? 'text-foreground' : 'text-muted-foreground'}`}>
                     {item.label}
                   </span>
                 )}
@@ -74,12 +92,12 @@ export default function Sidebar({ activeView, setActiveView, collapsed, setColla
       <div className="p-3 border-t border-border">
         <button 
           onClick={onLogout}
-          className="sidebar-item w-full hover:bg-danger/10 hover:text-danger transition-colors" 
+          className={`sidebar-item w-full hover:bg-danger/10 hover:text-danger transition-colors ${collapsed ? 'justify-center' : ''}`}
           title={collapsed ? 'Logout' : ''}
         >
-          <LogOut className="w-5 h-5" />
+          <LogOut className="w-5 h-5 flex-shrink-0" />
           {!collapsed && (
-            <span className="text-sm font-medium">Logout</span>
+            <span className="text-sm font-medium whitespace-nowrap">Logout</span>
           )}
         </button>
       </div>
