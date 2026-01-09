@@ -114,7 +114,7 @@ export default function Header({ currentUser }) {
         {/* User Profile */}
         <div className="flex items-center gap-3 pl-4 border-l border-border">
           <Avatar className="w-9 h-9">
-            <AvatarImage src="/avatar-placeholder.png" />
+            <AvatarImage src="https://randomuser.me/api/portraits/men/32.jpg" />
             <AvatarFallback className="bg-primary text-primary-foreground">
               {currentUser?.username ? currentUser.username.substring(0, 2).toUpperCase() : 'JU'}
             </AvatarFallback>

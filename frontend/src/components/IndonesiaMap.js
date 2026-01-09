@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { MapContainer, TileLayer, GeoJSON, Marker, Popup } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -26,18 +26,16 @@ export default function IndonesiaMap({ selectedRegion, onRegionClick }) {
   const centerJavaBali = [-7.5, 110.5];
   const zoomLevel = 7;
   
-  // Define bounds for Java-Bali region (latitude, longitude format for Leaflet)
-  // Southwest corner [latitude, longitude] and Northeast corner [latitude, longitude]
+  // Define bounds for Java-Bali region
   const bounds = [
-    [-9.0, 106.0], // Southwest: [lat, lng]
-    [-5.5, 116.5]  // Northeast: [lat, lng]
+    [-9.0, 106.0],
+    [-5.5, 116.5]
   ];
   
-  // Allow flexible zoom
   const minZoom = 6;
   const maxZoom = 11;
   
-  // Mock GeoJSON data for Indonesian regions - 5 regions
+  // Simple rectangle GeoJSON data for Indonesian regions
   const regionsData = {
     type: 'FeatureCollection',
     features: [
@@ -53,11 +51,11 @@ export default function IndonesiaMap({ selectedRegion, onRegionClick }) {
         geometry: {
           type: 'Polygon',
           coordinates: [[
-            [106.5, -6.3],
-            [106.7, -6.3],
-            [106.7, -6.0],
-            [106.5, -6.0],
-            [106.5, -6.3]
+            [105.8, -6.8],
+            [106.7, -6.8],
+            [106.7, -5.9],
+            [105.8, -5.9],
+            [105.8, -6.8]
           ]]
         }
       },
@@ -146,14 +144,13 @@ export default function IndonesiaMap({ selectedRegion, onRegionClick }) {
 
   const getRegionStyle = (feature) => {
     const code = feature.properties.code;
-    let fillColor = '#06b6d4'; // cyan for default
+    let fillColor = '#06b6d4';
     
-    // Match colors with the legend
-    if (code === 'JAKBAN') fillColor = '#facc15'; // yellow
-    else if (code === 'JABAR') fillColor = '#d946ef'; // pink/magenta
-    else if (code === 'JATENG') fillColor = '#06b6d4'; // cyan
-    else if (code === 'JATIM') fillColor = '#06b6d4'; // cyan
-    else if (code === 'BALI') fillColor = '#22c55e'; // green
+    if (code === 'JAKBAN') fillColor = '#facc15';
+    else if (code === 'JABAR') fillColor = '#d946ef';
+    else if (code === 'JATENG') fillColor = '#06b6d4';
+    else if (code === 'JATIM') fillColor = '#06b6d4';
+    else if (code === 'BALI') fillColor = '#22c55e';
     
     return {
       fillColor: fillColor,
@@ -219,7 +216,7 @@ export default function IndonesiaMap({ selectedRegion, onRegionClick }) {
           onEachFeature={onEachFeature}
         />
         {/* Region markers */}
-        <Marker position={[-6.15, 106.6]} icon={createCustomIcon('#facc15')}>
+        <Marker position={[-6.35, 106.25]} icon={createCustomIcon('#facc15')}>
           <Popup>
             <strong className="text-primary">UP2B JAKBAN</strong>
           </Popup>

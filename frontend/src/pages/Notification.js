@@ -65,20 +65,20 @@ export default function Notification() {
   };
 
   return (
-    <div className="p-6 space-y-6">
-      <div className="flex items-center justify-between">
+    <div className="h-full overflow-auto scrollbar-hidden p-5">
+      <div className="flex items-center justify-between mb-4">
         <div>
-          <h2 className="text-2xl font-bold text-foreground">Notifications</h2>
-          <p className="text-muted-foreground">Manage your notifications and preferences</p>
+          <h2 className="text-xl font-bold text-foreground">Notifications</h2>
+          <p className="text-sm text-muted-foreground">Manage your notifications and preferences</p>
         </div>
-        <Button variant="outline">
+        <Button variant="outline" size="sm">
           <Check className="w-4 h-4 mr-2" />
-          Mark All as Read
+          Mark All Read
         </Button>
       </div>
 
-      <Tabs defaultValue="all" className="space-y-6">
-        <TabsList className="grid w-full max-w-md grid-cols-3">
+      <Tabs defaultValue="all" className="space-y-4">
+        <TabsList className="grid w-full max-w-sm grid-cols-3">
           <TabsTrigger value="all">All</TabsTrigger>
           <TabsTrigger value="unread">Unread</TabsTrigger>
           <TabsTrigger value="settings">Settings</TabsTrigger>
@@ -96,30 +96,24 @@ export default function Notification() {
             />
           </div>
 
-          {/* Stats */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {/* Stats Cards */}
+          <div className="grid grid-cols-3 gap-3">
             <Card className="bg-card-elevated border-border">
-              <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-medium text-muted-foreground">Total</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="text-3xl font-bold text-foreground">248</div>
+              <CardContent className="p-3">
+                <p className="text-xs font-medium text-muted-foreground mb-1">Total</p>
+                <p className="text-2xl font-bold text-foreground">248</p>
               </CardContent>
             </Card>
             <Card className="bg-card-elevated border-border">
-              <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-medium text-muted-foreground">Unread</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="text-3xl font-bold text-danger">12</div>
+              <CardContent className="p-3">
+                <p className="text-xs font-medium text-muted-foreground mb-1">Unread</p>
+                <p className="text-2xl font-bold text-danger">12</p>
               </CardContent>
             </Card>
             <Card className="bg-card-elevated border-border">
-              <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-medium text-muted-foreground">Today</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="text-3xl font-bold text-primary">34</div>
+              <CardContent className="p-3">
+                <p className="text-xs font-medium text-muted-foreground mb-1">Today</p>
+                <p className="text-2xl font-bold text-primary">34</p>
               </CardContent>
             </Card>
           </div>
@@ -127,33 +121,31 @@ export default function Notification() {
           {/* Notification List */}
           <div className="space-y-2">
             {notifications.map((notification) => (
-              <Card key={notification.id} className={`bg-card hover:shadow-lg transition-shadow ${!notification.read ? 'border-l-4 border-l-primary' : ''}`}>
+              <Card key={notification.id} className={`bg-card hover:shadow-md transition-shadow ${!notification.read ? 'border-l-4 border-l-primary' : ''}`}>
                 <CardContent className="p-3">
                   <div className="flex items-center gap-3">
                     <div className={`p-1.5 rounded-lg ${getNotificationColor(notification.type)}`}>
                       {getNotificationIcon(notification.type)}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between gap-3 mb-1">
+                      <div className="flex items-center gap-2 mb-0.5">
                         <h3 className="text-sm font-semibold text-foreground truncate">{notification.title}</h3>
                         {!notification.read && (
-                          <Badge className="bg-primary/20 text-primary border-0 flex-shrink-0">New</Badge>
+                          <Badge className="bg-primary/20 text-primary border-0 text-xs">New</Badge>
                         )}
                       </div>
-                      <p className="text-xs text-muted-foreground mb-2 line-clamp-1">{notification.message}</p>
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs text-muted-foreground">{notification.time}</span>
-                        <div className="flex gap-1.5">
-                          {!notification.read && (
-                            <Button size="sm" variant="ghost" onClick={() => handleMarkAsRead(notification)} className="h-6 px-2">
-                              <Check className="w-3 h-3" />
-                            </Button>
-                          )}
-                          <Button size="sm" variant="ghost" onClick={() => handleDelete(notification)} className="h-6 px-2">
-                            <Trash2 className="w-3 h-3" />
-                          </Button>
-                        </div>
-                      </div>
+                      <p className="text-xs text-muted-foreground truncate">{notification.message}</p>
+                    </div>
+                    <div className="flex items-center gap-2 flex-shrink-0">
+                      <span className="text-xs text-muted-foreground whitespace-nowrap">{notification.time}</span>
+                      {!notification.read && (
+                        <Button size="sm" variant="ghost" onClick={() => handleMarkAsRead(notification)} className="h-6 w-6 p-0">
+                          <Check className="w-3 h-3" />
+                        </Button>
+                      )}
+                      <Button size="sm" variant="ghost" onClick={() => handleDelete(notification)} className="h-6 w-6 p-0">
+                        <Trash2 className="w-3 h-3" />
+                      </Button>
                     </div>
                   </div>
                 </CardContent>
@@ -162,51 +154,47 @@ export default function Notification() {
           </div>
         </TabsContent>
 
-        <TabsContent value="unread" className="space-y-4">
-          <div className="space-y-2">
-            {notifications.filter(n => !n.read).map((notification) => (
-              <Card key={notification.id} className="bg-card border-l-4 border-l-primary hover:shadow-lg transition-shadow">
-                <CardContent className="p-3">
-                  <div className="flex items-center gap-3">
-                    <div className={`p-1.5 rounded-lg ${getNotificationColor(notification.type)}`}>
-                      {getNotificationIcon(notification.type)}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between gap-3 mb-1">
-                        <h3 className="text-sm font-semibold text-foreground truncate">{notification.title}</h3>
-                        <Badge className="bg-primary/20 text-primary border-0 flex-shrink-0">New</Badge>
-                      </div>
-                      <p className="text-xs text-muted-foreground mb-2 line-clamp-1">{notification.message}</p>
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs text-muted-foreground">{notification.time}</span>
-                        <div className="flex gap-1.5">
-                          <Button size="sm" variant="ghost" onClick={() => handleMarkAsRead(notification)} className="h-6 px-2">
-                            <Check className="w-3 h-3" />
-                          </Button>
-                          <Button size="sm" variant="ghost" onClick={() => handleDelete(notification)} className="h-6 px-2">
-                            <Trash2 className="w-3 h-3" />
-                          </Button>
-                        </div>
-                      </div>
-                    </div>
+        <TabsContent value="unread" className="space-y-2">
+          {notifications.filter(n => !n.read).map((notification) => (
+            <Card key={notification.id} className="bg-card border-l-4 border-l-primary hover:shadow-md transition-shadow">
+              <CardContent className="p-3">
+                <div className="flex items-center gap-3">
+                  <div className={`p-1.5 rounded-lg ${getNotificationColor(notification.type)}`}>
+                    {getNotificationIcon(notification.type)}
                   </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 mb-0.5">
+                      <h3 className="text-sm font-semibold text-foreground truncate">{notification.title}</h3>
+                      <Badge className="bg-primary/20 text-primary border-0 text-xs">New</Badge>
+                    </div>
+                    <p className="text-xs text-muted-foreground truncate">{notification.message}</p>
+                  </div>
+                  <div className="flex items-center gap-2 flex-shrink-0">
+                    <span className="text-xs text-muted-foreground whitespace-nowrap">{notification.time}</span>
+                    <Button size="sm" variant="ghost" onClick={() => handleMarkAsRead(notification)} className="h-6 w-6 p-0">
+                      <Check className="w-3 h-3" />
+                    </Button>
+                    <Button size="sm" variant="ghost" onClick={() => handleDelete(notification)} className="h-6 w-6 p-0">
+                      <Trash2 className="w-3 h-3" />
+                    </Button>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
         </TabsContent>
 
-        <TabsContent value="settings" className="space-y-6">
+        <TabsContent value="settings">
           <Card className="bg-card border-border">
-            <CardHeader>
-              <CardTitle>Notification Preferences</CardTitle>
-              <CardDescription>Choose how you want to receive notifications</CardDescription>
+            <CardHeader className="py-4 px-5">
+              <CardTitle className="text-base">Notification Preferences</CardTitle>
+              <CardDescription className="text-sm">Choose how you want to receive notifications</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-6">
+            <CardContent className="px-5 pb-5 space-y-4">
               <div className="flex items-center justify-between">
-                <div className="space-y-1">
-                  <Label htmlFor="email" className="text-base">Email Notifications</Label>
-                  <p className="text-sm text-muted-foreground">Receive notifications via email</p>
+                <div>
+                  <Label htmlFor="email" className="text-sm">Email Notifications</Label>
+                  <p className="text-xs text-muted-foreground">Receive notifications via email</p>
                 </div>
                 <Switch 
                   id="email"
@@ -215,9 +203,9 @@ export default function Notification() {
                 />
               </div>
               <div className="flex items-center justify-between">
-                <div className="space-y-1">
-                  <Label htmlFor="sms" className="text-base">SMS Notifications</Label>
-                  <p className="text-sm text-muted-foreground">Receive notifications via SMS</p>
+                <div>
+                  <Label htmlFor="sms" className="text-sm">SMS Notifications</Label>
+                  <p className="text-xs text-muted-foreground">Receive notifications via SMS</p>
                 </div>
                 <Switch 
                   id="sms"
@@ -226,9 +214,9 @@ export default function Notification() {
                 />
               </div>
               <div className="flex items-center justify-between">
-                <div className="space-y-1">
-                  <Label htmlFor="push" className="text-base">Push Notifications</Label>
-                  <p className="text-sm text-muted-foreground">Receive push notifications in browser</p>
+                <div>
+                  <Label htmlFor="push" className="text-sm">Push Notifications</Label>
+                  <p className="text-xs text-muted-foreground">Receive push notifications in browser</p>
                 </div>
                 <Switch 
                   id="push"

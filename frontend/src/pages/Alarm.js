@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
+import { Card, CardContent } from '../components/ui/card';
 import { Input } from '../components/ui/input';
 import { Button } from '../components/ui/button';
 import { Badge } from '../components/ui/badge';
-import { Switch } from '../components/ui/switch';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
-import { Search, Plus, AlertTriangle, Volume2, VolumeX, Check, X } from 'lucide-react';
+import { Search, Plus, AlertTriangle, Volume2, VolumeX, Check } from 'lucide-react';
 import { toast } from 'sonner';
 
 export default function Alarm() {
@@ -28,10 +27,20 @@ export default function Alarm() {
 
   const getSeverityColor = (severity) => {
     const colors = {
-      critical: 'bg-danger/20 text-danger border-danger',
-      high: 'bg-warning/20 text-warning border-warning',
-      medium: 'bg-chart-3/20 text-chart-3 border-chart-3',
-      low: 'bg-primary/20 text-primary border-primary'
+      critical: 'bg-danger/20 text-danger',
+      high: 'bg-warning/20 text-warning',
+      medium: 'bg-chart-3/20 text-chart-3',
+      low: 'bg-primary/20 text-primary'
+    };
+    return colors[severity] || colors.low;
+  };
+
+  const getBorderColor = (severity) => {
+    const colors = {
+      critical: 'border-l-danger',
+      high: 'border-l-warning',
+      medium: 'border-l-chart-3',
+      low: 'border-l-primary'
     };
     return colors[severity] || colors.low;
   };
@@ -41,7 +50,7 @@ export default function Alarm() {
       active: 'bg-danger/20 text-danger',
       resolved: 'bg-success/20 text-success'
     };
-    return <Badge className={`${variants[status]} border-0 uppercase`}>{status}</Badge>;
+    return <Badge className={`${variants[status]} border-0 uppercase text-xs`}>{status}</Badge>;
   };
 
   const handleAcknowledge = (alarm) => {
@@ -53,20 +62,21 @@ export default function Alarm() {
   };
 
   return (
-    <div className="p-6 space-y-6">
-      <div className="flex items-center justify-between">
+    <div className="h-full overflow-auto scrollbar-hidden p-5">
+      {/* Header */}
+      <div className="flex items-center justify-between mb-4">
         <div>
-          <h2 className="text-2xl font-bold text-foreground">Alarm Management</h2>
-          <p className="text-muted-foreground">Monitor and manage system alarms</p>
+          <h2 className="text-xl font-bold text-foreground">Alarm Management</h2>
+          <p className="text-sm text-muted-foreground">Monitor and manage system alarms</p>
         </div>
-        <Button className="bg-primary hover:bg-primary-glow">
+        <Button className="bg-primary hover:bg-primary-glow" size="sm">
           <Plus className="w-4 h-4 mr-2" />
           Create Alarm Rule
         </Button>
       </div>
 
       {/* Search and Filter */}
-      <div className="flex gap-4">
+      <div className="flex gap-3 mb-4">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input 
@@ -77,7 +87,7 @@ export default function Alarm() {
           />
         </div>
         <Select defaultValue="all">
-          <SelectTrigger className="w-48">
+          <SelectTrigger className="w-40">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -91,37 +101,29 @@ export default function Alarm() {
       </div>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
+      <div className="grid grid-cols-4 gap-3 mb-4">
         <Card className="bg-card-elevated border-border">
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Active Alarms</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-3xl font-bold text-danger">4</div>
+          <CardContent className="p-3">
+            <p className="text-xs font-medium text-muted-foreground mb-1">Active Alarms</p>
+            <p className="text-2xl font-bold text-danger">11</p>
           </CardContent>
         </Card>
         <Card className="bg-card-elevated border-border">
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Critical</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-3xl font-bold text-danger">1</div>
+          <CardContent className="p-3">
+            <p className="text-xs font-medium text-muted-foreground mb-1">Critical</p>
+            <p className="text-2xl font-bold text-danger">2</p>
           </CardContent>
         </Card>
         <Card className="bg-card-elevated border-border">
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Acknowledged</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-3xl font-bold text-primary">2</div>
+          <CardContent className="p-3">
+            <p className="text-xs font-medium text-muted-foreground mb-1">Acknowledged</p>
+            <p className="text-2xl font-bold text-primary">5</p>
           </CardContent>
         </Card>
         <Card className="bg-card-elevated border-border">
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Resolved Today</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-3xl font-bold text-success">18</div>
+          <CardContent className="p-3">
+            <p className="text-xs font-medium text-muted-foreground mb-1">Resolved Today</p>
+            <p className="text-2xl font-bold text-success">18</p>
           </CardContent>
         </Card>
       </div>
@@ -129,56 +131,45 @@ export default function Alarm() {
       {/* Alarm List */}
       <div className="space-y-2">
         {alarms.map((alarm) => (
-          <Card key={alarm.id} className={`bg-card border-l-4 ${getSeverityColor(alarm.severity).includes('danger') ? 'border-l-danger' : getSeverityColor(alarm.severity).includes('warning') ? 'border-l-warning' : 'border-l-primary'} hover:shadow-lg transition-shadow`}>
+          <Card key={alarm.id} className={`bg-card border-l-4 ${getBorderColor(alarm.severity)} hover:shadow-md transition-shadow`}>
             <CardContent className="p-3">
               <div className="flex items-center gap-3">
                 <div className={`p-1.5 rounded-lg ${getSeverityColor(alarm.severity)}`}>
                   <AlertTriangle className="w-4 h-4" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between gap-3 mb-1">
-                    <div className="flex items-center gap-2 flex-1 min-w-0">
-                      <h3 className="text-sm font-semibold text-foreground truncate">{alarm.title}</h3>
-                      {getStatusBadge(alarm.status)}
-                      <Badge className={`${getSeverityColor(alarm.severity)} border uppercase text-xs flex-shrink-0`}>
-                        {alarm.severity}
-                      </Badge>
-                    </div>
-                    <div className="flex items-center gap-2 flex-shrink-0">
-                      {alarm.sound ? (
-                        <Volume2 className="w-3.5 h-3.5 text-danger animate-pulse" />
-                      ) : (
-                        <VolumeX className="w-3.5 h-3.5 text-muted-foreground" />
-                      )}
-                    </div>
+                  <div className="flex items-center gap-2 mb-0.5">
+                    <h3 className="text-sm font-semibold text-foreground truncate">{alarm.title}</h3>
+                    {getStatusBadge(alarm.status)}
+                    <Badge className={`${getSeverityColor(alarm.severity)} border-0 uppercase text-xs`}>
+                      {alarm.severity}
+                    </Badge>
+                    {alarm.sound ? (
+                      <Volume2 className="w-3.5 h-3.5 text-danger animate-pulse flex-shrink-0" />
+                    ) : (
+                      <VolumeX className="w-3.5 h-3.5 text-muted-foreground flex-shrink-0" />
+                    )}
                   </div>
-                  <p className="text-xs text-muted-foreground line-clamp-1 mb-2">{alarm.description}</p>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3 text-xs text-muted-foreground">
-                      <span className="font-medium text-primary">{alarm.location}</span>
-                      <span>•</span>
-                      <span>{alarm.time}</span>
-                      {alarm.acknowledged && (
-                        <>
-                          <span>•</span>
-                          <span className="text-success font-medium">Acknowledged</span>
-                        </>
-                      )}
-                    </div>
-                    <div className="flex gap-1.5">
-                      {!alarm.acknowledged && alarm.status === 'active' && (
-                        <Button size="sm" variant="outline" onClick={() => handleAcknowledge(alarm)} className="h-7 px-2 text-xs">
-                          <Check className="w-3 h-3 mr-1" />
-                          Ack
-                        </Button>
-                      )}
-                      {alarm.status === 'active' && (
-                        <Button size="sm" className="bg-success hover:bg-success/90 h-7 px-2 text-xs" onClick={() => handleResolve(alarm)}>
-                          <Check className="w-3 h-3 mr-1" />
-                          Resolve
-                        </Button>
-                      )}
-                    </div>
+                  <p className="text-xs text-muted-foreground truncate">{alarm.description}</p>
+                </div>
+                <div className="flex items-center gap-3 flex-shrink-0">
+                  <div className="text-right text-xs text-muted-foreground">
+                    <div className="font-medium text-primary">{alarm.location}</div>
+                    <div>{alarm.time}</div>
+                  </div>
+                  <div className="flex gap-1.5">
+                    {!alarm.acknowledged && alarm.status === 'active' && (
+                      <Button size="sm" variant="outline" onClick={() => handleAcknowledge(alarm)} className="h-7 px-2 text-xs">
+                        <Check className="w-3 h-3 mr-1" />
+                        Ack
+                      </Button>
+                    )}
+                    {alarm.status === 'active' && (
+                      <Button size="sm" className="bg-success hover:bg-success/90 h-7 px-2 text-xs" onClick={() => handleResolve(alarm)}>
+                        <Check className="w-3 h-3 mr-1" />
+                        Resolve
+                      </Button>
+                    )}
                   </div>
                 </div>
               </div>

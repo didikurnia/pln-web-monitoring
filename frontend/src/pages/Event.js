@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
+import { Card, CardContent } from '../components/ui/card';
 import { Input } from '../components/ui/input';
 import { Button } from '../components/ui/button';
 import { Badge } from '../components/ui/badge';
@@ -46,6 +46,16 @@ export default function Event() {
     return colors[type] || colors.info;
   };
 
+  const getIconColor = (type) => {
+    const colors = {
+      info: 'bg-primary/20 text-primary',
+      warning: 'bg-warning/20 text-warning',
+      success: 'bg-success/20 text-success',
+      error: 'bg-danger/20 text-danger'
+    };
+    return colors[type] || colors.info;
+  };
+
   const getEventBadge = (type) => {
     const variants = {
       info: 'bg-primary/20 text-primary',
@@ -53,7 +63,7 @@ export default function Event() {
       success: 'bg-success/20 text-success',
       error: 'bg-danger/20 text-danger'
     };
-    return <Badge className={`${variants[type]} border-0 uppercase`}>{type}</Badge>;
+    return <Badge className={`${variants[type]} border-0 uppercase text-xs`}>{type}</Badge>;
   };
 
   const handleExport = () => {
@@ -61,20 +71,21 @@ export default function Event() {
   };
 
   return (
-    <div className="p-6 space-y-6">
-      <div className="flex items-center justify-between">
+    <div className="h-full overflow-auto scrollbar-hidden p-5">
+      {/* Header */}
+      <div className="flex items-center justify-between mb-4">
         <div>
-          <h2 className="text-2xl font-bold text-foreground">Event Log</h2>
-          <p className="text-muted-foreground">Monitor system events and activities</p>
+          <h2 className="text-xl font-bold text-foreground">Event Log</h2>
+          <p className="text-sm text-muted-foreground">Monitor system events and activities</p>
         </div>
-        <Button onClick={handleExport} variant="outline">
+        <Button onClick={handleExport} variant="outline" size="sm">
           <Download className="w-4 h-4 mr-2" />
           Export Log
         </Button>
       </div>
 
       {/* Filters */}
-      <div className="flex gap-4">
+      <div className="flex gap-3 mb-4">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input 
@@ -85,7 +96,7 @@ export default function Event() {
           />
         </div>
         <Select value={filterType} onValueChange={setFilterType}>
-          <SelectTrigger className="w-48">
+          <SelectTrigger className="w-40">
             <Filter className="w-4 h-4 mr-2" />
             <SelectValue />
           </SelectTrigger>
@@ -100,37 +111,29 @@ export default function Event() {
       </div>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
+      <div className="grid grid-cols-4 gap-3 mb-4">
         <Card className="bg-card-elevated border-border">
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Total Events</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-3xl font-bold text-foreground">1,247</div>
+          <CardContent className="p-3">
+            <p className="text-xs font-medium text-muted-foreground mb-1">Total Events</p>
+            <p className="text-2xl font-bold text-foreground">1,247</p>
           </CardContent>
         </Card>
         <Card className="bg-card-elevated border-border">
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Today</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-3xl font-bold text-primary">156</div>
+          <CardContent className="p-3">
+            <p className="text-xs font-medium text-muted-foreground mb-1">Today</p>
+            <p className="text-2xl font-bold text-primary">156</p>
           </CardContent>
         </Card>
         <Card className="bg-card-elevated border-border">
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Warnings</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-3xl font-bold text-warning">23</div>
+          <CardContent className="p-3">
+            <p className="text-xs font-medium text-muted-foreground mb-1">Warnings</p>
+            <p className="text-2xl font-bold text-warning">23</p>
           </CardContent>
         </Card>
         <Card className="bg-card-elevated border-border">
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Errors</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-3xl font-bold text-danger">4</div>
+          <CardContent className="p-3">
+            <p className="text-xs font-medium text-muted-foreground mb-1">Errors</p>
+            <p className="text-2xl font-bold text-danger">4</p>
           </CardContent>
         </Card>
       </div>
@@ -138,27 +141,22 @@ export default function Event() {
       {/* Event List */}
       <div className="space-y-2">
         {events.map((event) => (
-          <Card key={event.id} className={`bg-card border-l-4 ${getEventColor(event.type)} hover:shadow-lg transition-shadow`}>
+          <Card key={event.id} className={`bg-card border-l-4 ${getEventColor(event.type)} hover:shadow-md transition-shadow`}>
             <CardContent className="p-3">
               <div className="flex items-center gap-3">
-                <div className={`p-1.5 rounded-lg ${event.type === 'info' ? 'bg-primary/20 text-primary' : event.type === 'warning' ? 'bg-warning/20 text-warning' : event.type === 'success' ? 'bg-success/20 text-success' : 'bg-danger/20 text-danger'}`}>
+                <div className={`p-1.5 rounded-lg ${getIconColor(event.type)}`}>
                   {getEventIcon(event.type)}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between gap-4 mb-1">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2">
-                        <h3 className="text-sm font-semibold text-foreground">{event.title}</h3>
-                        {getEventBadge(event.type)}
-                      </div>
-                      <p className="text-xs text-muted-foreground mt-0.5 line-clamp-1">{event.description}</p>
-                    </div>
+                  <div className="flex items-center gap-2 mb-0.5">
+                    <h3 className="text-sm font-semibold text-foreground truncate">{event.title}</h3>
+                    {getEventBadge(event.type)}
                   </div>
-                  <div className="flex items-center gap-3 text-xs text-muted-foreground">
-                    <span className="font-medium text-primary">{event.location}</span>
-                    <span>•</span>
-                    <span>{event.timestamp}</span>
-                  </div>
+                  <p className="text-xs text-muted-foreground truncate">{event.description}</p>
+                </div>
+                <div className="flex flex-col items-end text-xs text-muted-foreground flex-shrink-0">
+                  <span className="font-medium text-primary">{event.location}</span>
+                  <span>{event.timestamp}</span>
                 </div>
               </div>
             </CardContent>
