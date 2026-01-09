@@ -11,6 +11,7 @@ import Notification from './pages/Notification';
 import RegionOverview from './pages/RegionOverview';
 import Login from './pages/Login';
 import { Toaster } from './components/ui/sonner';
+import { ThemeProvider } from './components/ThemeProvider';
 
 export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -83,30 +84,32 @@ export default function App() {
   // Show login page if not authenticated
   if (!isAuthenticated) {
     return (
-      <>
+      <ThemeProvider defaultTheme="dark">
         <Login onLogin={handleLogin} />
         <Toaster />
-      </>
+      </ThemeProvider>
     );
   }
 
   // Show dashboard if authenticated
   return (
-    <div className="flex h-screen overflow-hidden bg-background">
-      <Sidebar 
-        activeView={activeView === 'region-overview' ? 'dashboard' : activeView}
-        setActiveView={setActiveView}
-        collapsed={sidebarCollapsed}
-        setCollapsed={setSidebarCollapsed}
-        onLogout={handleLogout}
-      />
-      <div className="flex flex-col flex-1 overflow-hidden">
-        <Header currentUser={currentUser} />
-        <main className="flex-1 overflow-hidden">
-          {renderView()}
-        </main>
+    <ThemeProvider defaultTheme="dark">
+      <div className="flex h-screen overflow-hidden bg-background">
+        <Sidebar 
+          activeView={activeView === 'region-overview' ? 'dashboard' : activeView}
+          setActiveView={setActiveView}
+          collapsed={sidebarCollapsed}
+          setCollapsed={setSidebarCollapsed}
+          onLogout={handleLogout}
+        />
+        <div className="flex flex-col flex-1 overflow-hidden">
+          <Header currentUser={currentUser} />
+          <main className="flex-1 overflow-hidden">
+            {renderView()}
+          </main>
+        </div>
+        <Toaster />
       </div>
-      <Toaster />
-    </div>
+    </ThemeProvider>
   );
 }

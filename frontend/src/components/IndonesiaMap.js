@@ -11,18 +11,19 @@ L.Icon.Default.mergeOptions({
   shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
 });
 
-// Create custom icon for markers
-const createCustomIcon = (color) => {
-  return L.divIcon({
-    className: 'custom-marker',
-    html: `<div style="background-color: ${color}; width: 12px; height: 12px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3);"></div>`,
-    iconSize: [16, 16],
-    iconAnchor: [8, 8],
-  });
-};
+  // Create custom icon for markers
+  const createCustomIcon = (color) => {
+    return L.divIcon({
+      className: 'custom-marker',
+      html: `<div style="background-color: ${color}; width: 12px; height: 12px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3);"></div>`,
+      iconSize: [16, 16],
+      iconAnchor: [8, 8],
+    });
+  };
 
-export default function IndonesiaMap({ selectedRegion, onRegionClick }) {
-  const centerIndonesia = [-2.5, 118];
+  // Adjusted center and zoom for Java, Madura, and Bali only
+  const centerJavaBali = [-7.5, 110.5];
+  const zoomLevel = 7;
   
   // Mock GeoJSON data for Indonesian regions
   const regionsData = {
@@ -184,8 +185,8 @@ export default function IndonesiaMap({ selectedRegion, onRegionClick }) {
   return (
     <div className="w-full h-full rounded-lg overflow-hidden border border-border">
       <MapContainer
-        center={centerIndonesia}
-        zoom={6}
+        center={centerJavaBali}
+        zoom={zoomLevel}
         style={{ height: '100%', width: '100%' }}
         className="z-0"
       >

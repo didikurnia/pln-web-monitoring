@@ -52,7 +52,7 @@ export default function Dashboard({ onRegionClick }) {
           label="FREQUENCY" 
           value="50" 
           unit="Hz" 
-          status="danger"
+          status="success"
         />
       </div>
 
@@ -63,8 +63,8 @@ export default function Dashboard({ onRegionClick }) {
           onRegionClick={handleRegionClick}
         />
         
-        {/* Floating Grid Boundaries Legend */}
-        <div className="absolute bottom-8 left-8 bg-card-elevated/95 backdrop-blur-sm border border-border rounded-xl p-5 shadow-2xl z-[1000]">
+        {/* Floating Grid Boundaries Legend - Positioned Top Right */}
+        <div className="absolute top-8 right-8 bg-card-elevated/95 backdrop-blur-sm border border-border rounded-xl p-5 shadow-2xl z-[1000] max-w-xs">
           <div className="flex items-center gap-2 mb-4 pb-3 border-b border-border">
             <div className="w-2 h-2 rounded-full bg-success animate-pulse"></div>
             <h3 className="text-sm font-bold text-muted-foreground uppercase tracking-wider">Grid Boundaries</h3>
@@ -73,57 +73,57 @@ export default function Dashboard({ onRegionClick }) {
           <div className="space-y-2">
             <button
               onClick={() => handleRegionClick({ code: 'JAKBAR', name: 'UP2B JAKBAR', devices: 24, load: '850 MW' })}
-              className="w-full flex items-center justify-between gap-8 p-2 rounded-lg hover:bg-sidebar-hover transition-all cursor-pointer group"
+              className="w-full flex items-center justify-between gap-4 p-2 rounded-lg hover:bg-sidebar-hover transition-all cursor-pointer group"
             >
               <div className="flex items-center gap-3">
                 <div className="w-4 h-4 rounded bg-warning group-hover:scale-110 transition-transform"></div>
                 <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">UP2B JAKBAR</span>
               </div>
-              <span className="text-xs text-muted-foreground">Click to view</span>
+              <span className="text-xs text-muted-foreground whitespace-nowrap">Click</span>
             </button>
             
             <button
               onClick={() => handleRegionClick({ code: 'JABAR', name: 'UP2B JABAR', devices: 45, load: '1250 MW' })}
-              className="w-full flex items-center justify-between gap-8 p-2 rounded-lg hover:bg-sidebar-hover transition-all cursor-pointer group"
+              className="w-full flex items-center justify-between gap-4 p-2 rounded-lg hover:bg-sidebar-hover transition-all cursor-pointer group"
             >
               <div className="flex items-center gap-3">
                 <div className="w-4 h-4 rounded group-hover:scale-110 transition-transform" style={{ backgroundColor: '#d946ef' }}></div>
                 <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">UP2B JABAR</span>
               </div>
-              <span className="text-xs text-muted-foreground">Click to view</span>
+              <span className="text-xs text-muted-foreground whitespace-nowrap">Click</span>
             </button>
             
             <button
               onClick={() => handleRegionClick({ code: 'JATENG', name: 'UP2B JATENG', devices: 38, load: '980 MW' })}
-              className="w-full flex items-center justify-between gap-8 p-2 rounded-lg hover:bg-sidebar-hover transition-all cursor-pointer group"
+              className="w-full flex items-center justify-between gap-4 p-2 rounded-lg hover:bg-sidebar-hover transition-all cursor-pointer group"
             >
               <div className="flex items-center gap-3">
                 <div className="w-4 h-4 rounded bg-primary group-hover:scale-110 transition-transform"></div>
                 <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">UP2B JATENG</span>
               </div>
-              <span className="text-xs text-muted-foreground">Click to view</span>
+              <span className="text-xs text-muted-foreground whitespace-nowrap">Click</span>
             </button>
             
             <button
               onClick={() => handleRegionClick({ code: 'JATIM', name: 'UP2B JATIM', devices: 52, load: '1450 MW' })}
-              className="w-full flex items-center justify-between gap-8 p-2 rounded-lg hover:bg-sidebar-hover transition-all cursor-pointer group"
+              className="w-full flex items-center justify-between gap-4 p-2 rounded-lg hover:bg-sidebar-hover transition-all cursor-pointer group"
             >
               <div className="flex items-center gap-3">
                 <div className="w-4 h-4 rounded bg-primary group-hover:scale-110 transition-transform"></div>
                 <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">UP2B JATIM</span>
               </div>
-              <span className="text-xs text-muted-foreground">Click to view</span>
+              <span className="text-xs text-muted-foreground whitespace-nowrap">Click</span>
             </button>
             
             <button
               onClick={() => handleRegionClick({ code: 'BALI', name: 'UP2B BALI', devices: 18, load: '470 MW' })}
-              className="w-full flex items-center justify-between gap-8 p-2 rounded-lg hover:bg-sidebar-hover transition-all cursor-pointer group"
+              className="w-full flex items-center justify-between gap-4 p-2 rounded-lg hover:bg-sidebar-hover transition-all cursor-pointer group"
             >
               <div className="flex items-center gap-3">
                 <div className="w-4 h-4 rounded bg-success group-hover:scale-110 transition-transform"></div>
                 <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">UP2B BALI</span>
               </div>
-              <span className="text-xs text-muted-foreground">Click to view</span>
+              <span className="text-xs text-muted-foreground whitespace-nowrap">Click</span>
             </button>
           </div>
         </div>

@@ -18,6 +18,47 @@ code {
 
 @layer base {
     :root {
+        --background: 0 0% 100%;
+        --foreground: 222 47% 11%;
+        --card: 0 0% 100%;
+        --card-foreground: 222 47% 11%;
+        --card-elevated: 0 0% 98%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 222 47% 11%;
+        --primary: 186 100% 42%;
+        --primary-foreground: 0 0% 100%;
+        --primary-glow: 186 90% 55%;
+        --secondary: 142 76% 36%;
+        --secondary-foreground: 0 0% 100%;
+        --success: 142 76% 48%;
+        --warning: 45 93% 58%;
+        --danger: 0 72% 58%;
+        --muted: 215 16% 85%;
+        --muted-foreground: 215 16% 35%;
+        --accent: 186 100% 42%;
+        --accent-foreground: 0 0% 100%;
+        --destructive: 0 72% 58%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 215 16% 85%;
+        --input: 215 16% 85%;
+        --ring: 186 100% 42%;
+        --sidebar: 0 0% 98%;
+        --sidebar-hover: 215 16% 92%;
+        --sidebar-active: 215 16% 88%;
+        --chart-1: 186 100% 42%;
+        --chart-2: 142 76% 48%;
+        --chart-3: 45 93% 58%;
+        --chart-4: 280 65% 60%;
+        --chart-5: 340 75% 55%;
+        --radius: 0.5rem;
+        --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        --shadow-glow: 0 0 20px rgba(6, 182, 212, 0.2);
+        --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .dark {
         --background: 222 47% 6%;
         --foreground: 210 20% 98%;
         --card: 222 40% 8%;
@@ -50,12 +91,10 @@ code {
         --chart-3: 45 93% 58%;
         --chart-4: 280 65% 60%;
         --chart-5: 340 75% 55%;
-        --radius: 0.5rem;
         --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.35);
         --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.35), 0 2px 4px -1px rgba(0, 0, 0, 0.25);
         --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
         --shadow-glow: 0 0 20px rgba(6, 182, 212, 0.3);
-        --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 }
 
