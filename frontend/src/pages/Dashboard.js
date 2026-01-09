@@ -3,14 +3,21 @@ import MetricCard from '../components/MetricCard';
 import IndonesiaMap from '../components/IndonesiaMap';
 import { toast } from 'sonner';
 
-export default function Dashboard() {
+export default function Dashboard({ onRegionClick }) {
   const [selectedRegion, setSelectedRegion] = useState(null);
 
   const handleRegionClick = (region) => {
     setSelectedRegion(region);
-    toast.success(`Selected: ${region.name}`, {
-      description: `${region.devices} devices | ${region.load} load`
+    toast.success(`Loading ${region.name}...`, {
+      description: `Opening detailed overview`
     });
+    
+    // Call parent handler to navigate to region overview
+    if (onRegionClick) {
+      setTimeout(() => {
+        onRegionClick(region);
+      }, 500);
+    }
   };
 
   return (
