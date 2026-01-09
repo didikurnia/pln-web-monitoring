@@ -105,16 +105,16 @@ export default function RegionOverview({ region, onBack }) {
 
   const data = regionData[region?.code] || regionData.JAKBAN;
 
-  const CustomTooltip = ({ active, payload, label, valueKey, unit }) => {
+  const CustomTooltip = ({ active, payload, label, unit }) => {
     if (active && payload && payload.length) {
       return (
-        <div className="bg-card-elevated border border-border rounded-lg p-3 shadow-lg">
-          <p className="text-sm text-muted-foreground">Time: {label}</p>
-          <p className="text-sm font-bold text-primary">
+        <div className="bg-card-elevated border border-border rounded-md p-2 shadow-lg text-xs">
+          <p className="text-muted-foreground">{label}</p>
+          <p className="font-semibold text-primary">
             {payload[0].name}: {payload[0].value.toFixed(2)} {unit}
           </p>
           {payload[1] && (
-            <p className="text-sm font-bold text-muted-foreground">
+            <p className="font-medium text-muted-foreground">
               {payload[1].name}: {payload[1].value.toFixed(2)} {unit}
             </p>
           )}
@@ -126,90 +126,85 @@ export default function RegionOverview({ region, onBack }) {
 
   return (
     <div className="flex flex-col h-full bg-gradient-to-br from-background via-card/30 to-background">
-      {/* Header */}
-      <div className="px-6 py-5 border-b border-border bg-card/50 backdrop-blur-sm">
-        <div className="flex items-center gap-4">
+      {/* Header - Compact */}
+      <div className="px-4 py-3 border-b border-border bg-card/50 backdrop-blur-sm">
+        <div className="flex items-center gap-3">
           <Button
             onClick={onBack}
             variant="outline"
             size="sm"
-            className="hover:bg-primary hover:text-primary-foreground transition-colors"
+            className="hover:bg-primary hover:text-primary-foreground transition-colors h-8 px-3 text-xs"
+            data-testid="back-to-map-btn"
           >
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Map
+            <ArrowLeft className="w-3.5 h-3.5 mr-1.5" />
+            Back
           </Button>
           <div className="flex-1">
-            <h1 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-primary via-success to-primary bg-clip-text text-transparent">
+            <h1 className="text-xl font-bold tracking-tight text-primary" data-testid="region-title">
               {data.title}
             </h1>
-            <p className="text-sm text-muted-foreground mt-1">Real-time monitoring and analytics</p>
+            <p className="text-xs text-muted-foreground">{data.subtitle}</p>
           </div>
         </div>
       </div>
 
-      <div className="flex-1 overflow-auto scrollbar-thin p-6 space-y-6">
-        {/* Metric Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="flex-1 overflow-auto scrollbar-thin p-4 space-y-4">
+        {/* Metric Cards - Compact */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {/* Frequency Card */}
-          <Card className="bg-card-elevated/80 backdrop-blur-sm border-border p-6 hover:shadow-2xl transition-all hover:scale-105">
-            <div className="flex items-start justify-between mb-4">
-              <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center">
-                <Activity className="w-8 h-8 text-primary" />
+          <Card className="bg-card-elevated/80 backdrop-blur-sm border-border p-3 hover:shadow-lg transition-all" data-testid="frequency-card">
+            <div className="flex items-center justify-between mb-2">
+              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                <Activity className="w-5 h-5 text-primary" />
               </div>
-              <div className="px-3 py-1 rounded-full bg-success/20 text-success text-xs font-semibold">
+              <div className="px-2 py-0.5 rounded-full bg-success/20 text-success text-[10px] font-semibold">
                 NORMAL
               </div>
             </div>
-            <div className="space-y-2">
-              <p className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
-                Frequency
-              </p>
-              <div className="flex items-baseline gap-2">
-                <span className="text-5xl font-bold text-success">{data.frequency}</span>
-                <span className="text-2xl font-semibold text-success">Hz</span>
-              </div>
+            <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">
+              Frequency
+            </p>
+            <div className="flex items-baseline gap-1">
+              <span className="text-3xl font-bold text-success">{data.frequency}</span>
+              <span className="text-lg font-semibold text-success">Hz</span>
             </div>
           </Card>
 
           {/* Load Card */}
-          <Card className="bg-card-elevated/80 backdrop-blur-sm border-border p-6 hover:shadow-2xl transition-all hover:scale-105">
-            <div className="flex items-start justify-between mb-4">
-              <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center">
-                <Zap className="w-8 h-8 text-primary" />
+          <Card className="bg-card-elevated/80 backdrop-blur-sm border-border p-3 hover:shadow-lg transition-all" data-testid="load-card">
+            <div className="flex items-center justify-between mb-2">
+              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                <Zap className="w-5 h-5 text-primary" />
               </div>
-              <div className="px-3 py-1 rounded-full bg-primary/20 text-primary text-xs font-semibold">
+              <div className="px-2 py-0.5 rounded-full bg-primary/20 text-primary text-[10px] font-semibold">
                 ACTIVE
               </div>
             </div>
-            <div className="space-y-2">
-              <p className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
-                Load
-              </p>
-              <div className="flex items-baseline gap-2">
-                <span className="text-5xl font-bold text-primary">{data.load}</span>
-                <span className="text-2xl font-semibold text-primary">MW</span>
-              </div>
+            <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">
+              Load
+            </p>
+            <div className="flex items-baseline gap-1">
+              <span className="text-3xl font-bold text-primary">{data.load}</span>
+              <span className="text-lg font-semibold text-primary">MW</span>
             </div>
           </Card>
 
           {/* Power Generation Card */}
-          <Card className="bg-card-elevated/80 backdrop-blur-sm border-border p-6 hover:shadow-2xl transition-all hover:scale-105">
-            <div className="flex items-start justify-between mb-4">
-              <div className="w-16 h-16 rounded-2xl bg-success/10 flex items-center justify-center">
-                <Power className="w-8 h-8 text-success" />
+          <Card className="bg-card-elevated/80 backdrop-blur-sm border-border p-3 hover:shadow-lg transition-all" data-testid="power-gen-card">
+            <div className="flex items-center justify-between mb-2">
+              <div className="w-10 h-10 rounded-xl bg-success/10 flex items-center justify-center">
+                <Power className="w-5 h-5 text-success" />
               </div>
-              <div className="px-3 py-1 rounded-full bg-success/20 text-success text-xs font-semibold">
+              <div className="px-2 py-0.5 rounded-full bg-success/20 text-success text-[10px] font-semibold">
                 OPTIMAL
               </div>
             </div>
-            <div className="space-y-2">
-              <p className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
-                Power Generation
-              </p>
-              <div className="flex items-baseline gap-2">
-                <span className="text-5xl font-bold text-success">{data.powerGen}</span>
-                <span className="text-2xl font-semibold text-success">MW</span>
-              </div>
+            <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">
+              Power Gen
+            </p>
+            <div className="flex items-baseline gap-1">
+              <span className="text-3xl font-bold text-success">{data.powerGen}</span>
+              <span className="text-lg font-semibold text-success">MW</span>
             </div>
           </Card>
         </div>
