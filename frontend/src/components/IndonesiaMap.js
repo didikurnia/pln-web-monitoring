@@ -26,26 +26,25 @@ export default function IndonesiaMap({ selectedRegion, onRegionClick }) {
   const centerJavaBali = [-7.5, 110.5];
   const zoomLevel = 7;
   
-  // Mock GeoJSON data for Indonesian regions - Updated to 3 regions
+  // Mock GeoJSON data for Indonesian regions - 5 regions
   const regionsData = {
     type: 'FeatureCollection',
     features: [
       {
         type: 'Feature',
         properties: {
-          name: 'UP2B JAWA',
-          code: 'JAWA',
+          name: 'UP2B JAKBAN',
+          code: 'JAKBAN',
           status: 'active',
-          devices: 159,
-          load: '8500 MW'
+          devices: 24,
+          load: '850 MW'
         },
         geometry: {
           type: 'Polygon',
           coordinates: [[
             [106.5, -6.3],
-            [106.5, -8.5],
-            [114.5, -8.5],
-            [114.5, -6.0],
+            [106.7, -6.3],
+            [106.7, -6.0],
             [106.5, -6.0],
             [106.5, -6.3]
           ]]
@@ -54,20 +53,60 @@ export default function IndonesiaMap({ selectedRegion, onRegionClick }) {
       {
         type: 'Feature',
         properties: {
-          name: 'UP2B MADURA',
-          code: 'MADURA',
+          name: 'UP2B JABAR',
+          code: 'JABAR',
           status: 'active',
-          devices: 28,
-          load: '450 MW'
+          devices: 45,
+          load: '1250 MW'
         },
         geometry: {
           type: 'Polygon',
           coordinates: [[
-            [112.5, -7.2],
-            [112.5, -6.8],
-            [114.0, -6.8],
-            [114.0, -7.2],
-            [112.5, -7.2]
+            [106.8, -7.5],
+            [108.5, -7.5],
+            [108.5, -6.0],
+            [106.8, -6.0],
+            [106.8, -7.5]
+          ]]
+        }
+      },
+      {
+        type: 'Feature',
+        properties: {
+          name: 'UP2B JATENG',
+          code: 'JATENG',
+          status: 'active',
+          devices: 38,
+          load: '980 MW'
+        },
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[
+            [108.6, -7.8],
+            [111.2, -7.8],
+            [111.2, -6.3],
+            [108.6, -6.3],
+            [108.6, -7.8]
+          ]]
+        }
+      },
+      {
+        type: 'Feature',
+        properties: {
+          name: 'UP2B JATIM',
+          code: 'JATIM',
+          status: 'active',
+          devices: 52,
+          load: '1450 MW'
+        },
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[
+            [111.3, -8.5],
+            [114.5, -8.5],
+            [114.5, -6.8],
+            [111.3, -6.8],
+            [111.3, -8.5]
           ]]
         }
       },
@@ -99,8 +138,10 @@ export default function IndonesiaMap({ selectedRegion, onRegionClick }) {
     let fillColor = '#06b6d4'; // cyan for default
     
     // Match colors with the legend
-    if (code === 'JAWA') fillColor = '#06b6d4'; // cyan
-    else if (code === 'MADURA') fillColor = '#d946ef'; // pink/magenta
+    if (code === 'JAKBAN') fillColor = '#facc15'; // yellow
+    else if (code === 'JABAR') fillColor = '#d946ef'; // pink/magenta
+    else if (code === 'JATENG') fillColor = '#06b6d4'; // cyan
+    else if (code === 'JATIM') fillColor = '#06b6d4'; // cyan
     else if (code === 'BALI') fillColor = '#22c55e'; // green
     
     return {
@@ -160,14 +201,24 @@ export default function IndonesiaMap({ selectedRegion, onRegionClick }) {
           onEachFeature={onEachFeature}
         />
         {/* Region markers */}
-        <Marker position={[-7.2, 110.4]} icon={createCustomIcon('#06b6d4')}>
+        <Marker position={[-6.15, 106.6]} icon={createCustomIcon('#facc15')}>
           <Popup>
-            <strong className="text-primary">UP2B JAWA</strong>
+            <strong className="text-primary">UP2B JAKBAN</strong>
           </Popup>
         </Marker>
-        <Marker position={[-7.0, 113.4]} icon={createCustomIcon('#d946ef')}>
+        <Marker position={[-6.9, 107.6]} icon={createCustomIcon('#d946ef')}>
           <Popup>
-            <strong className="text-primary">UP2B MADURA</strong>
+            <strong className="text-primary">UP2B JABAR</strong>
+          </Popup>
+        </Marker>
+        <Marker position={[-7.0, 110.4]} icon={createCustomIcon('#06b6d4')}>
+          <Popup>
+            <strong className="text-primary">UP2B JATENG</strong>
+          </Popup>
+        </Marker>
+        <Marker position={[-7.5, 112.7]} icon={createCustomIcon('#06b6d4')}>
+          <Popup>
+            <strong className="text-primary">UP2B JATIM</strong>
           </Popup>
         </Marker>
         <Marker position={[-8.4, 115.2]} icon={createCustomIcon('#22c55e')}>

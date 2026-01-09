@@ -44,7 +44,7 @@ export default function Sidebar({ activeView, setActiveView, collapsed, setColla
       <div className="flex items-center gap-3 p-6 border-b border-border">
         <div className="w-10 h-10 flex items-center justify-center flex-shrink-0">
           <img 
-            src="https://customer-assets.emergentagent.com/job_b5a5c34d-2c0e-40f7-ac95-2483b31b4bae/artifacts/ihceuqti_Logo_PLN.png"
+            src="https://customer-assets.emergentagent.com/job_b5a5c34d-2c0e-40f7-ac95-2483b31b4bae/artifacts/y0tmy44u_Logo_Only_PLN.png"
             alt="PLN Logo"
             className="w-full h-full object-contain"
           />

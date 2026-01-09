@@ -72,23 +72,45 @@ export default function Dashboard({ onRegionClick }) {
           
           <div className="space-y-2">
             <button
-              onClick={() => handleRegionClick({ code: 'JAWA', name: 'UP2B JAWA', devices: 159, load: '8500 MW' })}
+              onClick={() => handleRegionClick({ code: 'JAKBAN', name: 'UP2B JAKBAN', devices: 24, load: '850 MW' })}
               className="w-full flex items-center justify-between gap-4 p-2 rounded-lg hover:bg-sidebar-hover transition-all cursor-pointer group"
             >
               <div className="flex items-center gap-3">
-                <div className="w-4 h-4 rounded bg-primary group-hover:scale-110 transition-transform"></div>
-                <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">UP2B JAWA</span>
+                <div className="w-4 h-4 rounded bg-warning group-hover:scale-110 transition-transform"></div>
+                <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">UP2B JAKBAN</span>
               </div>
               <span className="text-xs text-muted-foreground whitespace-nowrap">Click</span>
             </button>
             
             <button
-              onClick={() => handleRegionClick({ code: 'MADURA', name: 'UP2B MADURA', devices: 28, load: '450 MW' })}
+              onClick={() => handleRegionClick({ code: 'JABAR', name: 'UP2B JABAR', devices: 45, load: '1250 MW' })}
               className="w-full flex items-center justify-between gap-4 p-2 rounded-lg hover:bg-sidebar-hover transition-all cursor-pointer group"
             >
               <div className="flex items-center gap-3">
                 <div className="w-4 h-4 rounded group-hover:scale-110 transition-transform" style={{ backgroundColor: '#d946ef' }}></div>
-                <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">UP2B MADURA</span>
+                <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">UP2B JABAR</span>
+              </div>
+              <span className="text-xs text-muted-foreground whitespace-nowrap">Click</span>
+            </button>
+            
+            <button
+              onClick={() => handleRegionClick({ code: 'JATENG', name: 'UP2B JATENG', devices: 38, load: '980 MW' })}
+              className="w-full flex items-center justify-between gap-4 p-2 rounded-lg hover:bg-sidebar-hover transition-all cursor-pointer group"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-4 h-4 rounded bg-primary group-hover:scale-110 transition-transform"></div>
+                <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">UP2B JATENG</span>
+              </div>
+              <span className="text-xs text-muted-foreground whitespace-nowrap">Click</span>
+            </button>
+            
+            <button
+              onClick={() => handleRegionClick({ code: 'JATIM', name: 'UP2B JATIM', devices: 52, load: '1450 MW' })}
+              className="w-full flex items-center justify-between gap-4 p-2 rounded-lg hover:bg-sidebar-hover transition-all cursor-pointer group"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-4 h-4 rounded bg-primary group-hover:scale-110 transition-transform"></div>
+                <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">UP2B JATIM</span>
               </div>
               <span className="text-xs text-muted-foreground whitespace-nowrap">Click</span>
             </button>

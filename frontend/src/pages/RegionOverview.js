@@ -37,7 +37,7 @@ export default function RegionOverview({ region, onBack }) {
     setFrequencyData(frequency);
 
     // Load data - region specific
-    const baseLoad = region?.code === 'BALI' ? 800 : region?.code === 'MADURA' ? 400 : 7500;
+    const baseLoad = region?.code === 'BALI' ? 800 : region?.code === 'JATENG' ? 2000 : region?.code === 'JAKBAN' ? 2300 : 2800;
     const load = [
       { time: '00:00', load: baseLoad * 0.7, target: baseLoad },
       { time: '04:00', load: baseLoad * 0.6, target: baseLoad },
@@ -50,7 +50,7 @@ export default function RegionOverview({ region, onBack }) {
     setLoadData(load);
 
     // Power Generation data
-    const basePower = region?.code === 'BALI' ? 1000 : region?.code === 'MADURA' ? 450 : 8000;
+    const basePower = region?.code === 'BALI' ? 1000 : region?.code === 'JATENG' ? 2400 : region?.code === 'JAKBAN' ? 3000 : 3200;
     const power = [
       { time: '00:00', generation: basePower * 0.75, capacity: basePower * 1.2 },
       { time: '04:00', generation: basePower * 0.65, capacity: basePower * 1.2 },
@@ -65,19 +65,33 @@ export default function RegionOverview({ region, onBack }) {
 
   // Region-specific data
   const regionData = {
-    JAWA: {
-      title: 'Jawa Overview',
+    JAKBAN: {
+      title: 'Jakarta & Banten Overview',
       frequency: '50',
-      load: '8,500',
-      powerGen: '9,280',
-      currentValue: '3,850',
+      load: '2,500',
+      powerGen: '3,250',
+      currentValue: '1,250',
     },
-    MADURA: {
-      title: 'Madura Overview',
+    JABAR: {
+      title: 'West Java Overview',
       frequency: '50',
-      load: '450',
-      powerGen: '520',
-      currentValue: '185',
+      load: '3,100',
+      powerGen: '3,450',
+      currentValue: '1,450',
+    },
+    JATENG: {
+      title: 'Central Java Overview',
+      frequency: '50',
+      load: '2,200',
+      powerGen: '2,580',
+      currentValue: '980',
+    },
+    JATIM: {
+      title: 'East Java Overview',
+      frequency: '50',
+      load: '3,800',
+      powerGen: '4,100',
+      currentValue: '1,680',
     },
     BALI: {
       title: 'Bali Overview',
@@ -88,7 +102,7 @@ export default function RegionOverview({ region, onBack }) {
     },
   };
 
-  const data = regionData[region?.code] || regionData.JAWA;
+  const data = regionData[region?.code] || regionData.JAKBAN;
 
   const CustomTooltip = ({ active, payload, label, valueKey, unit }) => {
     if (active && payload && payload.length) {
