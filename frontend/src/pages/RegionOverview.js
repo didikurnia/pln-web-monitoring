@@ -209,20 +209,20 @@ export default function RegionOverview({ region, onBack }) {
           </Card>
         </div>
 
-        {/* Charts Grid - 2x2 Layout */}
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+        {/* Charts Grid - 2x2 Layout - Compact */}
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-3">
           {/* Frequency Chart */}
-          <Card className="bg-card-elevated/80 backdrop-blur-sm border-border p-6">
-            <div className="mb-6">
-              <div className="flex items-center gap-3 mb-2">
-                <Activity className="w-6 h-6 text-success" />
-                <h2 className="text-2xl font-bold text-success uppercase tracking-wider">Frequency</h2>
+          <Card className="bg-card-elevated/80 backdrop-blur-sm border-border p-3" data-testid="frequency-chart">
+            <div className="mb-2">
+              <div className="flex items-center gap-2 mb-1">
+                <Activity className="w-4 h-4 text-success" />
+                <h2 className="text-sm font-bold text-success uppercase tracking-wider">Frequency</h2>
               </div>
-              <p className="text-sm text-muted-foreground">24-hour frequency monitoring (Target: 50 Hz)</p>
+              <p className="text-[10px] text-muted-foreground">24-hour monitoring (Target: 50 Hz)</p>
             </div>
 
-            <ResponsiveContainer width="100%" height={280}>
-              <LineChart data={frequencyData} margin={{ top: 10, right: 30, left: 0, bottom: 10 }}>
+            <ResponsiveContainer width="100%" height={160}>
+              <LineChart data={frequencyData} margin={{ top: 5, right: 15, left: -15, bottom: 5 }}>
                 <defs>
                   <linearGradient id="frequencyGradient" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="hsl(var(--success))" stopOpacity={0.3} />
@@ -233,39 +233,39 @@ export default function RegionOverview({ region, onBack }) {
                 <XAxis 
                   dataKey="time" 
                   stroke="hsl(var(--muted-foreground))"
-                  tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }}
+                  tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 9 }}
                 />
                 <YAxis 
                   stroke="hsl(var(--muted-foreground))"
-                  tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }}
+                  tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 9 }}
                   domain={[49.8, 50.2]}
                 />
                 <Tooltip content={(props) => <CustomTooltip {...props} unit="Hz" />} />
-                <ReferenceLine y={50} stroke="hsl(var(--success))" strokeDasharray="3 3" strokeWidth={2} />
+                <ReferenceLine y={50} stroke="hsl(var(--success))" strokeDasharray="3 3" strokeWidth={1} />
                 <Area 
                   type="monotone" 
                   dataKey="frequency" 
                   stroke="hsl(var(--success))" 
-                  strokeWidth={3}
+                  strokeWidth={2}
                   fill="url(#frequencyGradient)"
-                  dot={{ fill: 'hsl(var(--success))', r: 4 }}
+                  dot={{ fill: 'hsl(var(--success))', r: 2 }}
                 />
               </LineChart>
             </ResponsiveContainer>
           </Card>
 
           {/* Load Chart */}
-          <Card className="bg-card-elevated/80 backdrop-blur-sm border-border p-6">
-            <div className="mb-6">
-              <div className="flex items-center gap-3 mb-2">
-                <Zap className="w-6 h-6 text-primary" />
-                <h2 className="text-2xl font-bold text-primary uppercase tracking-wider">Load</h2>
+          <Card className="bg-card-elevated/80 backdrop-blur-sm border-border p-3" data-testid="load-chart">
+            <div className="mb-2">
+              <div className="flex items-center gap-2 mb-1">
+                <Zap className="w-4 h-4 text-primary" />
+                <h2 className="text-sm font-bold text-primary uppercase tracking-wider">Load</h2>
               </div>
-              <p className="text-sm text-muted-foreground">24-hour load vs target comparison</p>
+              <p className="text-[10px] text-muted-foreground">24-hour load vs target</p>
             </div>
 
-            <ResponsiveContainer width="100%" height={280}>
-              <AreaChart data={loadData} margin={{ top: 10, right: 30, left: 0, bottom: 10 }}>
+            <ResponsiveContainer width="100%" height={160}>
+              <AreaChart data={loadData} margin={{ top: 5, right: 15, left: -15, bottom: 5 }}>
                 <defs>
                   <linearGradient id="loadGradient" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity={0.4} />
@@ -276,18 +276,18 @@ export default function RegionOverview({ region, onBack }) {
                 <XAxis 
                   dataKey="time" 
                   stroke="hsl(var(--muted-foreground))"
-                  tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }}
+                  tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 9 }}
                 />
                 <YAxis 
                   stroke="hsl(var(--muted-foreground))"
-                  tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }}
+                  tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 9 }}
                 />
                 <Tooltip content={(props) => <CustomTooltip {...props} unit="MW" />} />
                 <Area 
                   type="monotone" 
                   dataKey="load" 
                   stroke="hsl(var(--primary))" 
-                  strokeWidth={3}
+                  strokeWidth={2}
                   fill="url(#loadGradient)"
                   name="Actual Load"
                 />
@@ -295,7 +295,7 @@ export default function RegionOverview({ region, onBack }) {
                   type="monotone" 
                   dataKey="target" 
                   stroke="hsl(var(--warning))" 
-                  strokeWidth={2}
+                  strokeWidth={1}
                   strokeDasharray="5 5"
                   dot={false}
                   name="Target"
@@ -303,30 +303,30 @@ export default function RegionOverview({ region, onBack }) {
               </AreaChart>
             </ResponsiveContainer>
 
-            <div className="mt-4 flex items-center justify-center gap-6 text-xs">
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded bg-primary"></div>
-                <span className="text-muted-foreground">Actual Load</span>
+            <div className="mt-2 flex items-center justify-center gap-4 text-[10px]">
+              <div className="flex items-center gap-1">
+                <div className="w-2 h-2 rounded bg-primary"></div>
+                <span className="text-muted-foreground">Actual</span>
               </div>
-              <div className="flex items-center gap-2">
-                <div className="w-6 h-0.5 bg-warning"></div>
+              <div className="flex items-center gap-1">
+                <div className="w-4 h-0.5 bg-warning"></div>
                 <span className="text-muted-foreground">Target</span>
               </div>
             </div>
           </Card>
 
           {/* Power Generation Chart */}
-          <Card className="bg-card-elevated/80 backdrop-blur-sm border-border p-6">
-            <div className="mb-6">
-              <div className="flex items-center gap-3 mb-2">
-                <Power className="w-6 h-6 text-success" />
-                <h2 className="text-2xl font-bold text-success uppercase tracking-wider">Power Generation</h2>
+          <Card className="bg-card-elevated/80 backdrop-blur-sm border-border p-3" data-testid="power-gen-chart">
+            <div className="mb-2">
+              <div className="flex items-center gap-2 mb-1">
+                <Power className="w-4 h-4 text-success" />
+                <h2 className="text-sm font-bold text-success uppercase tracking-wider">Power Generation</h2>
               </div>
-              <p className="text-sm text-muted-foreground">24-hour generation vs capacity</p>
+              <p className="text-[10px] text-muted-foreground">24-hour generation vs capacity</p>
             </div>
 
-            <ResponsiveContainer width="100%" height={280}>
-              <BarChart data={powerGenData} margin={{ top: 10, right: 30, left: 0, bottom: 10 }}>
+            <ResponsiveContainer width="100%" height={160}>
+              <BarChart data={powerGenData} margin={{ top: 5, right: 15, left: -15, bottom: 5 }}>
                 <defs>
                   <linearGradient id="barGradient" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="hsl(var(--success))" stopOpacity={1} />
@@ -337,19 +337,19 @@ export default function RegionOverview({ region, onBack }) {
                 <XAxis 
                   dataKey="time" 
                   stroke="hsl(var(--muted-foreground))"
-                  tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }}
+                  tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 9 }}
                 />
                 <YAxis 
                   stroke="hsl(var(--muted-foreground))"
-                  tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }}
+                  tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 9 }}
                 />
                 <Tooltip content={(props) => <CustomTooltip {...props} unit="MW" />} />
-                <Bar dataKey="generation" fill="url(#barGradient)" radius={[8, 8, 0, 0]} name="Generation" />
+                <Bar dataKey="generation" fill="url(#barGradient)" radius={[4, 4, 0, 0]} name="Generation" />
                 <Line 
                   type="monotone" 
                   dataKey="capacity" 
                   stroke="hsl(var(--danger))" 
-                  strokeWidth={2}
+                  strokeWidth={1}
                   strokeDasharray="5 5"
                   dot={false}
                   name="Capacity"
@@ -357,49 +357,49 @@ export default function RegionOverview({ region, onBack }) {
               </BarChart>
             </ResponsiveContainer>
 
-            <div className="mt-4 flex items-center justify-center gap-6 text-xs">
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded bg-success"></div>
+            <div className="mt-2 flex items-center justify-center gap-4 text-[10px]">
+              <div className="flex items-center gap-1">
+                <div className="w-2 h-2 rounded bg-success"></div>
                 <span className="text-muted-foreground">Generation</span>
               </div>
-              <div className="flex items-center gap-2">
-                <div className="w-6 h-0.5 bg-danger"></div>
+              <div className="flex items-center gap-1">
+                <div className="w-4 h-0.5 bg-danger"></div>
                 <span className="text-muted-foreground">Max Capacity</span>
               </div>
             </div>
           </Card>
 
           {/* Current Chart */}
-          <Card className="bg-card-elevated/80 backdrop-blur-sm border-border p-6">
-            <div className="mb-6">
-              <div className="flex items-center gap-3 mb-2">
-                <TrendingUp className="w-6 h-6 text-warning" />
-                <h2 className="text-2xl font-bold text-warning uppercase tracking-wider">Current</h2>
+          <Card className="bg-card-elevated/80 backdrop-blur-sm border-border p-3" data-testid="current-chart">
+            <div className="mb-2">
+              <div className="flex items-center gap-2 mb-1">
+                <TrendingUp className="w-4 h-4 text-warning" />
+                <h2 className="text-sm font-bold text-warning uppercase tracking-wider">Current</h2>
               </div>
-              <p className="text-sm text-muted-foreground">24-hour current monitoring with zone indicators</p>
+              <p className="text-[10px] text-muted-foreground">24-hour current with zone indicators</p>
             </div>
 
             <div className="relative">
               {/* Color Scale Indicator */}
-              <div className="absolute left-0 top-0 bottom-0 w-8 flex flex-col justify-between py-8">
-                <div className="flex gap-1">
-                  <div className="w-3 h-6 bg-danger rounded"></div>
-                  <div className="w-3 h-6 bg-danger rounded"></div>
+              <div className="absolute left-0 top-0 bottom-0 w-6 flex flex-col justify-between py-4">
+                <div className="flex gap-0.5">
+                  <div className="w-2 h-4 bg-danger rounded-sm"></div>
+                  <div className="w-2 h-4 bg-danger rounded-sm"></div>
                 </div>
-                <div className="flex gap-1">
-                  <div className="w-3 h-6 bg-warning rounded"></div>
-                  <div className="w-3 h-6 bg-warning rounded"></div>
+                <div className="flex gap-0.5">
+                  <div className="w-2 h-4 bg-warning rounded-sm"></div>
+                  <div className="w-2 h-4 bg-warning rounded-sm"></div>
                 </div>
-                <div className="flex gap-1">
-                  <div className="w-3 h-6 bg-success rounded"></div>
-                  <div className="w-3 h-6 bg-success rounded"></div>
+                <div className="flex gap-0.5">
+                  <div className="w-2 h-4 bg-success rounded-sm"></div>
+                  <div className="w-2 h-4 bg-success rounded-sm"></div>
                 </div>
               </div>
 
               {/* Chart */}
-              <div className="pl-12">
-                <ResponsiveContainer width="100%" height={280}>
-                  <LineChart data={currentData} margin={{ top: 10, right: 30, left: 0, bottom: 10 }}>
+              <div className="pl-8">
+                <ResponsiveContainer width="100%" height={160}>
+                  <LineChart data={currentData} margin={{ top: 5, right: 15, left: -15, bottom: 5 }}>
                     <defs>
                       <linearGradient id="currentGradient" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0%" stopColor="hsl(var(--warning))" stopOpacity={0.3} />
@@ -407,24 +407,17 @@ export default function RegionOverview({ region, onBack }) {
                       </linearGradient>
                     </defs>
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.2} />
-                    
-                    {/* Danger Zone */}
                     <ReferenceLine y={1200} stroke="hsl(var(--danger))" strokeDasharray="3 3" opacity={0.5} />
-                    
-                    {/* Warning Zone */}
                     <ReferenceLine y={1000} stroke="hsl(var(--warning))" strokeDasharray="3 3" opacity={0.5} />
-                    
-                    {/* Safe Zone */}
                     <ReferenceLine y={800} stroke="hsl(var(--success))" strokeDasharray="3 3" opacity={0.5} />
-                    
                     <XAxis 
                       dataKey="time" 
                       stroke="hsl(var(--muted-foreground))"
-                      tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }}
+                      tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 9 }}
                     />
                     <YAxis 
                       stroke="hsl(var(--muted-foreground))"
-                      tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }}
+                      tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 9 }}
                       domain={[0, 1500]}
                       ticks={[0, 300, 600, 900, 1200, 1500]}
                       hide
@@ -434,9 +427,9 @@ export default function RegionOverview({ region, onBack }) {
                       type="monotone" 
                       dataKey="current" 
                       stroke="hsl(var(--warning))" 
-                      strokeWidth={3}
-                      dot={{ fill: 'hsl(var(--warning))', r: 4 }}
-                      activeDot={{ r: 6, fill: 'hsl(var(--warning))' }}
+                      strokeWidth={2}
+                      dot={{ fill: 'hsl(var(--warning))', r: 2 }}
+                      activeDot={{ r: 4, fill: 'hsl(var(--warning))' }}
                       name="Current"
                     />
                   </LineChart>
@@ -445,18 +438,18 @@ export default function RegionOverview({ region, onBack }) {
             </div>
 
             {/* Legend */}
-            <div className="mt-4 flex items-center justify-center gap-8 text-xs">
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded bg-danger"></div>
-                <span className="text-muted-foreground">Critical (&gt;1200A)</span>
+            <div className="mt-2 flex items-center justify-center gap-4 text-[10px]">
+              <div className="flex items-center gap-1">
+                <div className="w-2 h-2 rounded bg-danger"></div>
+                <span className="text-muted-foreground">Critical</span>
               </div>
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded bg-warning"></div>
-                <span className="text-muted-foreground">Warning (1000-1200A)</span>
+              <div className="flex items-center gap-1">
+                <div className="w-2 h-2 rounded bg-warning"></div>
+                <span className="text-muted-foreground">Warning</span>
               </div>
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded bg-success"></div>
-                <span className="text-muted-foreground">Normal (&lt;1000A)</span>
+              <div className="flex items-center gap-1">
+                <div className="w-2 h-2 rounded bg-success"></div>
+                <span className="text-muted-foreground">Normal</span>
               </div>
             </div>
           </Card>
