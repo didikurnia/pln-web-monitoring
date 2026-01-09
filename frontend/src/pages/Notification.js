@@ -21,15 +21,22 @@ export default function Notification() {
     { id: 3, type: 'user', title: 'New User Added', message: 'Ahmad Hidayat has been added to the system', time: '1 hour ago', read: true },
     { id: 4, type: 'device', title: 'Device Connected', message: 'Transformer A-12 is now online', time: '2 hours ago', read: true },
     { id: 5, type: 'report', title: 'Daily Report Generated', message: 'Daily performance report is ready for review', time: '3 hours ago', read: true },
+    { id: 6, type: 'system', title: 'Maintenance Scheduled', message: 'System maintenance scheduled for tonight 2AM', time: '4 hours ago', read: false },
+    { id: 7, type: 'alarm', title: 'Temperature Warning', message: 'Equipment temperature reached warning level', time: '5 hours ago', read: true },
+    { id: 8, type: 'user', title: 'Password Changed', message: 'User JKT-OPS-001 changed their password', time: '6 hours ago', read: true },
+    { id: 9, type: 'device', title: 'Device Offline', message: 'Monitoring station 5 went offline', time: '7 hours ago', read: false },
+    { id: 10, type: 'report', title: 'Weekly Report Ready', message: 'Weekly system analysis report generated', time: '8 hours ago', read: true },
+    { id: 11, type: 'system', title: 'Backup Completed', message: 'Database backup completed successfully', time: '9 hours ago', read: true },
+    { id: 12, type: 'alarm', title: 'Voltage Fluctuation', message: 'Unstable voltage detected in sector B', time: '10 hours ago', read: false },
   ];
 
   const getNotificationIcon = (type) => {
     const icons = {
-      system: <Settings className="w-5 h-5" />,
-      alarm: <Bell className="w-5 h-5" />,
-      user: <MessageSquare className="w-5 h-5" />,
-      device: <Bell className="w-5 h-5" />,
-      report: <Mail className="w-5 h-5" />
+      system: <Settings className="w-4 h-4" />,
+      alarm: <Bell className="w-4 h-4" />,
+      user: <MessageSquare className="w-4 h-4" />,
+      device: <Bell className="w-4 h-4" />,
+      report: <Mail className="w-4 h-4" />
     };
     return icons[type] || icons.system;
   };
@@ -118,32 +125,32 @@ export default function Notification() {
           </div>
 
           {/* Notification List */}
-          <div className="space-y-3">
+          <div className="space-y-2">
             {notifications.map((notification) => (
               <Card key={notification.id} className={`bg-card hover:shadow-lg transition-shadow ${!notification.read ? 'border-l-4 border-l-primary' : ''}`}>
-                <CardContent className="p-4">
-                  <div className="flex items-start gap-4">
-                    <div className={`p-2 rounded-lg ${getNotificationColor(notification.type)}`}>
+                <CardContent className="p-3">
+                  <div className="flex items-center gap-3">
+                    <div className={`p-1.5 rounded-lg ${getNotificationColor(notification.type)}`}>
                       {getNotificationIcon(notification.type)}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-start justify-between gap-4 mb-1">
-                        <h3 className="font-semibold text-foreground">{notification.title}</h3>
+                      <div className="flex items-center justify-between gap-3 mb-1">
+                        <h3 className="text-sm font-semibold text-foreground truncate">{notification.title}</h3>
                         {!notification.read && (
-                          <Badge className="bg-primary/20 text-primary border-0">New</Badge>
+                          <Badge className="bg-primary/20 text-primary border-0 flex-shrink-0">New</Badge>
                         )}
                       </div>
-                      <p className="text-sm text-muted-foreground mb-2">{notification.message}</p>
+                      <p className="text-xs text-muted-foreground mb-2 line-clamp-1">{notification.message}</p>
                       <div className="flex items-center justify-between">
                         <span className="text-xs text-muted-foreground">{notification.time}</span>
-                        <div className="flex gap-2">
+                        <div className="flex gap-1.5">
                           {!notification.read && (
-                            <Button size="sm" variant="ghost" onClick={() => handleMarkAsRead(notification)}>
-                              <Check className="w-4 h-4" />
+                            <Button size="sm" variant="ghost" onClick={() => handleMarkAsRead(notification)} className="h-6 px-2">
+                              <Check className="w-3 h-3" />
                             </Button>
                           )}
-                          <Button size="sm" variant="ghost" onClick={() => handleDelete(notification)}>
-                            <Trash2 className="w-4 h-4" />
+                          <Button size="sm" variant="ghost" onClick={() => handleDelete(notification)} className="h-6 px-2">
+                            <Trash2 className="w-3 h-3" />
                           </Button>
                         </div>
                       </div>
@@ -156,28 +163,28 @@ export default function Notification() {
         </TabsContent>
 
         <TabsContent value="unread" className="space-y-4">
-          <div className="space-y-3">
+          <div className="space-y-2">
             {notifications.filter(n => !n.read).map((notification) => (
               <Card key={notification.id} className="bg-card border-l-4 border-l-primary hover:shadow-lg transition-shadow">
-                <CardContent className="p-4">
-                  <div className="flex items-start gap-4">
-                    <div className={`p-2 rounded-lg ${getNotificationColor(notification.type)}`}>
+                <CardContent className="p-3">
+                  <div className="flex items-center gap-3">
+                    <div className={`p-1.5 rounded-lg ${getNotificationColor(notification.type)}`}>
                       {getNotificationIcon(notification.type)}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-start justify-between gap-4 mb-1">
-                        <h3 className="font-semibold text-foreground">{notification.title}</h3>
-                        <Badge className="bg-primary/20 text-primary border-0">New</Badge>
+                      <div className="flex items-center justify-between gap-3 mb-1">
+                        <h3 className="text-sm font-semibold text-foreground truncate">{notification.title}</h3>
+                        <Badge className="bg-primary/20 text-primary border-0 flex-shrink-0">New</Badge>
                       </div>
-                      <p className="text-sm text-muted-foreground mb-2">{notification.message}</p>
+                      <p className="text-xs text-muted-foreground mb-2 line-clamp-1">{notification.message}</p>
                       <div className="flex items-center justify-between">
                         <span className="text-xs text-muted-foreground">{notification.time}</span>
-                        <div className="flex gap-2">
-                          <Button size="sm" variant="ghost" onClick={() => handleMarkAsRead(notification)}>
-                            <Check className="w-4 h-4" />
+                        <div className="flex gap-1.5">
+                          <Button size="sm" variant="ghost" onClick={() => handleMarkAsRead(notification)} className="h-6 px-2">
+                            <Check className="w-3 h-3" />
                           </Button>
-                          <Button size="sm" variant="ghost" onClick={() => handleDelete(notification)}>
-                            <Trash2 className="w-4 h-4" />
+                          <Button size="sm" variant="ghost" onClick={() => handleDelete(notification)} className="h-6 px-2">
+                            <Trash2 className="w-3 h-3" />
                           </Button>
                         </div>
                       </div>
