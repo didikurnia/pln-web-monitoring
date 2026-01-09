@@ -26,15 +26,16 @@ export default function IndonesiaMap({ selectedRegion, onRegionClick }) {
   const centerJavaBali = [-7.5, 110.5];
   const zoomLevel = 7;
   
-  // Define strict bounds for Java-Bali region (Southwest and Northeast corners)
+  // Define bounds for Java-Bali region (latitude, longitude format for Leaflet)
+  // Southwest corner [latitude, longitude] and Northeast corner [latitude, longitude]
   const bounds = [
-    [106.0, -9.0], // Southwest coordinates (longitude, latitude)
-    [116.5, -5.5]  // Northeast coordinates (longitude, latitude)
+    [-9.0, 106.0], // Southwest: [lat, lng]
+    [-5.5, 116.5]  // Northeast: [lat, lng]
   ];
   
-  // Min and max zoom levels
-  const minZoom = 7;
-  const maxZoom = 10;
+  // Allow flexible zoom
+  const minZoom = 6;
+  const maxZoom = 11;
   
   // Mock GeoJSON data for Indonesian regions - 5 regions
   const regionsData = {
@@ -201,9 +202,12 @@ export default function IndonesiaMap({ selectedRegion, onRegionClick }) {
         minZoom={minZoom}
         maxZoom={maxZoom}
         maxBounds={bounds}
-        maxBoundsViscosity={1.0}
+        maxBoundsViscosity={0.7}
         style={{ height: '100%', width: '100%' }}
         className="z-0"
+        scrollWheelZoom={true}
+        dragging={true}
+        zoomControl={true}
       >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
