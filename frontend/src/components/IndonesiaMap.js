@@ -26,6 +26,16 @@ export default function IndonesiaMap({ selectedRegion, onRegionClick }) {
   const centerJavaBali = [-7.5, 110.5];
   const zoomLevel = 7;
   
+  // Define strict bounds for Java-Bali region (Southwest and Northeast corners)
+  const bounds = [
+    [106.0, -9.0], // Southwest coordinates (longitude, latitude)
+    [116.5, -5.5]  // Northeast coordinates (longitude, latitude)
+  ];
+  
+  // Min and max zoom levels
+  const minZoom = 7;
+  const maxZoom = 10;
+  
   // Mock GeoJSON data for Indonesian regions - 5 regions
   const regionsData = {
     type: 'FeatureCollection',
@@ -188,6 +198,10 @@ export default function IndonesiaMap({ selectedRegion, onRegionClick }) {
       <MapContainer
         center={centerJavaBali}
         zoom={zoomLevel}
+        minZoom={minZoom}
+        maxZoom={maxZoom}
+        maxBounds={bounds}
+        maxBoundsViscosity={1.0}
         style={{ height: '100%', width: '100%' }}
         className="z-0"
       >

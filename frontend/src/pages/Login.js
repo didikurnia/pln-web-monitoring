@@ -58,6 +58,7 @@ export default function Login({ onLogin }) {
             </div>
             
             <div>
+              <h1 className="text-3xl font-bold text-foreground tracking-tight">PLN</h1>
               <p className="text-lg font-semibold text-muted-foreground">UIP2B Jamali</p>
               <p className="text-sm text-muted-foreground mt-2">Real-Time Monitoring System</p>
             </div>
