@@ -11,10 +11,10 @@ export default function Device() {
   const [searchQuery, setSearchQuery] = useState('');
 
   const devices = [
-    { id: 1, name: 'Generator Unit 1', location: 'UP2B JAKBAR', status: 'online', power: '850 MW', lastUpdate: '2 min ago' },
+    { id: 1, name: 'Relay OLS Unit 1', location: 'UP2B JAKBAR', status: 'online', power: '850 MW', lastUpdate: '2 min ago' },
     { id: 2, name: 'Transformer A-12', location: 'UP2B JABAR', status: 'online', power: '650 MW', lastUpdate: '1 min ago' },
-    { id: 3, name: 'Distribution Panel 3', location: 'UP2B JATENG', status: 'warning', power: '420 MW', lastUpdate: '5 min ago' },
-    { id: 4, name: 'Substation X-45', location: 'UP2B JATIM', status: 'online', power: '980 MW', lastUpdate: '3 min ago' },
+    { id: 3, name: 'Master Trip 3', location: 'UP2B JATENG', status: 'warning', power: '420 MW', lastUpdate: '5 min ago' },
+    { id: 4, name: 'Data Concentrator X-45', location: 'UP2B JATIM', status: 'online', power: '980 MW', lastUpdate: '3 min ago' },
     { id: 5, name: 'Relay Control 7', location: 'UP2B BALI', status: 'offline', power: '0 MW', lastUpdate: '15 min ago' },
   ];
 

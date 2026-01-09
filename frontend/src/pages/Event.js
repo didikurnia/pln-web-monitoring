@@ -18,14 +18,20 @@ export default function Event() {
     { id: 4, type: 'error', title: 'Connection Lost', description: 'Lost connection to monitoring station 7', location: 'UP2B JATIM', timestamp: '2026-01-08 09:25:33' },
     { id: 5, type: 'info', title: 'Scheduled Maintenance', description: 'Routine maintenance completed on transformer B-12', location: 'UP2B BALI', timestamp: '2026-01-08 09:30:02' },
     { id: 6, type: 'success', title: 'Voltage Normalized', description: 'Voltage levels returned to normal range', location: 'UP2B JAKBAR', timestamp: '2026-01-08 09:32:18' },
+    { id: 7, type: 'info', title: 'Load Balanced', description: 'Grid load successfully balanced across all sectors', location: 'UP2B JABAR', timestamp: '2026-01-08 09:35:44' },
+    { id: 8, type: 'warning', title: 'Temperature Alert', description: 'Equipment temperature reached warning level', location: 'UP2B JATENG', timestamp: '2026-01-08 09:38:12' },
+    { id: 9, type: 'success', title: 'System Update Complete', description: 'Firmware update successfully installed', location: 'UP2B JATIM', timestamp: '2026-01-08 09:41:55' },
+    { id: 10, type: 'info', title: 'Operator Login', description: 'User JKT-OPS-001 logged into system', location: 'UP2B JAKBAR', timestamp: '2026-01-08 09:45:30' },
+    { id: 11, type: 'warning', title: 'Frequency Deviation', description: 'Frequency deviation detected 49.85 Hz', location: 'UP2B BALI', timestamp: '2026-01-08 09:48:20' },
+    { id: 12, type: 'success', title: 'Device Connected', description: 'Monitoring device MD-445 connected', location: 'UP2B JABAR', timestamp: '2026-01-08 09:52:11' },
   ];
 
   const getEventIcon = (type) => {
     const icons = {
-      info: <Info className="w-5 h-5" />,
-      warning: <AlertCircle className="w-5 h-5" />,
-      success: <CheckCircle className="w-5 h-5" />,
-      error: <Activity className="w-5 h-5" />
+      info: <Info className="w-4 h-4" />,
+      warning: <AlertCircle className="w-4 h-4" />,
+      success: <CheckCircle className="w-4 h-4" />,
+      error: <Activity className="w-4 h-4" />
     };
     return icons[type] || icons.info;
   };
@@ -130,23 +136,25 @@ export default function Event() {
       </div>
 
       {/* Event List */}
-      <div className="space-y-3">
+      <div className="space-y-2">
         {events.map((event) => (
           <Card key={event.id} className={`bg-card border-l-4 ${getEventColor(event.type)} hover:shadow-lg transition-shadow`}>
-            <CardContent className="p-4">
-              <div className="flex items-start gap-4">
-                <div className={`p-2 rounded-lg ${event.type === 'info' ? 'bg-primary/20 text-primary' : event.type === 'warning' ? 'bg-warning/20 text-warning' : event.type === 'success' ? 'bg-success/20 text-success' : 'bg-danger/20 text-danger'}`}>
+            <CardContent className="p-3">
+              <div className="flex items-center gap-3">
+                <div className={`p-1.5 rounded-lg ${event.type === 'info' ? 'bg-primary/20 text-primary' : event.type === 'warning' ? 'bg-warning/20 text-warning' : event.type === 'success' ? 'bg-success/20 text-success' : 'bg-danger/20 text-danger'}`}>
                   {getEventIcon(event.type)}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-start justify-between gap-4 mb-2">
-                    <div>
-                      <h3 className="font-semibold text-foreground">{event.title}</h3>
-                      <p className="text-sm text-muted-foreground mt-1">{event.description}</p>
+                  <div className="flex items-center justify-between gap-4 mb-1">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2">
+                        <h3 className="text-sm font-semibold text-foreground">{event.title}</h3>
+                        {getEventBadge(event.type)}
+                      </div>
+                      <p className="text-xs text-muted-foreground mt-0.5 line-clamp-1">{event.description}</p>
                     </div>
-                    {getEventBadge(event.type)}
                   </div>
-                  <div className="flex items-center gap-4 text-xs text-muted-foreground">
+                  <div className="flex items-center gap-3 text-xs text-muted-foreground">
                     <span className="font-medium text-primary">{event.location}</span>
                     <span>•</span>
                     <span>{event.timestamp}</span>
