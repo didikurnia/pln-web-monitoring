@@ -17,6 +17,13 @@ export default function Alarm() {
     { id: 3, title: 'Temperature Warning', description: 'Transformer temperature above normal', severity: 'medium', status: 'active', location: 'UP2B JATENG', time: '15 min ago', acknowledged: true, sound: false },
     { id: 4, title: 'Communication Error', description: 'Lost connection to remote station', severity: 'high', status: 'active', location: 'UP2B JATIM', time: '22 min ago', acknowledged: false, sound: true },
     { id: 5, title: 'Low Fuel Level', description: 'Backup generator fuel below 25%', severity: 'medium', status: 'resolved', location: 'UP2B BALI', time: '1 hour ago', acknowledged: true, sound: false },
+    { id: 6, title: 'Frequency Deviation', description: 'System frequency below threshold', severity: 'high', status: 'active', location: 'UP2B JAKBAR', time: '5 min ago', acknowledged: false, sound: true },
+    { id: 7, title: 'Circuit Breaker Trip', description: 'Main breaker tripped unexpectedly', severity: 'critical', status: 'active', location: 'UP2B JABAR', time: '12 min ago', acknowledged: true, sound: false },
+    { id: 8, title: 'Power Quality Issue', description: 'Harmonic distortion detected', severity: 'medium', status: 'active', location: 'UP2B JATENG', time: '18 min ago', acknowledged: false, sound: false },
+    { id: 9, title: 'Equipment Malfunction', description: 'Cooling system not responding', severity: 'high', status: 'active', location: 'UP2B JATIM', time: '25 min ago', acknowledged: true, sound: true },
+    { id: 10, title: 'Load Imbalance', description: 'Phase load imbalance detected', severity: 'medium', status: 'active', location: 'UP2B BALI', time: '30 min ago', acknowledged: false, sound: false },
+    { id: 11, title: 'Backup System Failure', description: 'UPS battery capacity low', severity: 'high', status: 'active', location: 'UP2B JAKBAR', time: '35 min ago', acknowledged: false, sound: true },
+    { id: 12, title: 'Network Latency', description: 'High latency on monitoring network', severity: 'low', status: 'active', location: 'UP2B JABAR', time: '40 min ago', acknowledged: true, sound: false },
   ];
 
   const getSeverityColor = (severity) => {
@@ -120,36 +127,34 @@ export default function Alarm() {
       </div>
 
       {/* Alarm List */}
-      <div className="space-y-3">
+      <div className="space-y-2">
         {alarms.map((alarm) => (
           <Card key={alarm.id} className={`bg-card border-l-4 ${getSeverityColor(alarm.severity).includes('danger') ? 'border-l-danger' : getSeverityColor(alarm.severity).includes('warning') ? 'border-l-warning' : 'border-l-primary'} hover:shadow-lg transition-shadow`}>
-            <CardContent className="p-4">
-              <div className="flex items-start gap-4">
-                <div className={`p-3 rounded-lg ${getSeverityColor(alarm.severity)}`}>
-                  <AlertTriangle className="w-6 h-6" />
+            <CardContent className="p-3">
+              <div className="flex items-center gap-3">
+                <div className={`p-1.5 rounded-lg ${getSeverityColor(alarm.severity)}`}>
+                  <AlertTriangle className="w-4 h-4" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-start justify-between gap-4 mb-2">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-3 mb-1">
-                        <h3 className="font-semibold text-foreground">{alarm.title}</h3>
-                        {getStatusBadge(alarm.status)}
-                        <Badge className={`${getSeverityColor(alarm.severity)} border uppercase text-xs`}>
-                          {alarm.severity}
-                        </Badge>
-                      </div>
-                      <p className="text-sm text-muted-foreground">{alarm.description}</p>
+                  <div className="flex items-center justify-between gap-3 mb-1">
+                    <div className="flex items-center gap-2 flex-1 min-w-0">
+                      <h3 className="text-sm font-semibold text-foreground truncate">{alarm.title}</h3>
+                      {getStatusBadge(alarm.status)}
+                      <Badge className={`${getSeverityColor(alarm.severity)} border uppercase text-xs flex-shrink-0`}>
+                        {alarm.severity}
+                      </Badge>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 flex-shrink-0">
                       {alarm.sound ? (
-                        <Volume2 className="w-4 h-4 text-danger animate-pulse" />
+                        <Volume2 className="w-3.5 h-3.5 text-danger animate-pulse" />
                       ) : (
-                        <VolumeX className="w-4 h-4 text-muted-foreground" />
+                        <VolumeX className="w-3.5 h-3.5 text-muted-foreground" />
                       )}
                     </div>
                   </div>
-                  <div className="flex items-center justify-between mt-3">
-                    <div className="flex items-center gap-4 text-xs text-muted-foreground">
+                  <p className="text-xs text-muted-foreground line-clamp-1 mb-2">{alarm.description}</p>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3 text-xs text-muted-foreground">
                       <span className="font-medium text-primary">{alarm.location}</span>
                       <span>•</span>
                       <span>{alarm.time}</span>
@@ -160,16 +165,16 @@ export default function Alarm() {
                         </>
                       )}
                     </div>
-                    <div className="flex gap-2">
+                    <div className="flex gap-1.5">
                       {!alarm.acknowledged && alarm.status === 'active' && (
-                        <Button size="sm" variant="outline" onClick={() => handleAcknowledge(alarm)}>
-                          <Check className="w-4 h-4 mr-1" />
-                          Acknowledge
+                        <Button size="sm" variant="outline" onClick={() => handleAcknowledge(alarm)} className="h-7 px-2 text-xs">
+                          <Check className="w-3 h-3 mr-1" />
+                          Ack
                         </Button>
                       )}
                       {alarm.status === 'active' && (
-                        <Button size="sm" className="bg-success hover:bg-success/90" onClick={() => handleResolve(alarm)}>
-                          <Check className="w-4 h-4 mr-1" />
+                        <Button size="sm" className="bg-success hover:bg-success/90 h-7 px-2 text-xs" onClick={() => handleResolve(alarm)}>
+                          <Check className="w-3 h-3 mr-1" />
                           Resolve
                         </Button>
                       )}
