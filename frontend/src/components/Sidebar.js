@@ -8,7 +8,6 @@ import {
   Bell, 
   AlertTriangle,
   LogOut,
-  Zap,
   ChevronLeft,
   ChevronRight
 } from 'lucide-react';
@@ -43,8 +42,12 @@ export default function Sidebar({ activeView, setActiveView, collapsed, setColla
 
       {/* Logo */}
       <div className="flex items-center gap-3 p-6 border-b border-border">
-        <div className="w-10 h-10 bg-warning rounded flex items-center justify-center font-bold text-xl text-background flex-shrink-0">
-          <Zap className="w-6 h-6" />
+        <div className="w-10 h-10 flex items-center justify-center flex-shrink-0">
+          <img 
+            src="https://customer-assets.emergentagent.com/job_b5a5c34d-2c0e-40f7-ac95-2483b31b4bae/artifacts/ihceuqti_Logo_PLN.png"
+            alt="PLN Logo"
+            className="w-full h-full object-contain"
+          />
         </div>
         {!collapsed && (
           <span className="text-xl font-bold text-primary whitespace-nowrap">PLN</span>
