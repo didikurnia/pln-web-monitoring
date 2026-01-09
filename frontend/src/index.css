@@ -94,7 +94,19 @@ code {
     }
     
     .sidebar-item.active {
-        @apply bg-sidebar-active border-l-2 border-primary;
+        @apply bg-sidebar-active;
+    }
+    
+    .sidebar-item.active::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 3px;
+        height: 60%;
+        background: hsl(var(--primary));
+        border-radius: 0 4px 4px 0;
     }
     
     .status-badge {
