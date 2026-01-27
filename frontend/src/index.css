@@ -1,0 +1,275 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap");
+@import "leaflet/dist/leaflet.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Roboto", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+    monospace;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --card-elevated: 0 0% 98%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 186 100% 42%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 186 90% 55%;
+    --secondary: 142 76% 36%;
+    --secondary-foreground: 0 0% 100%;
+    --success: 142 76% 48%;
+    --warning: 45 93% 58%;
+    --danger: 0 72% 58%;
+    --muted: 215 16% 85%;
+    --muted-foreground: 215 16% 35%;
+    --accent: 186 100% 42%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 16% 85%;
+    --input: 215 16% 85%;
+    --ring: 186 100% 42%;
+    --sidebar: 0 0% 98%;
+    --sidebar-hover: 215 16% 92%;
+    --sidebar-active: 215 16% 88%;
+    --chart-1: 186 100% 42%;
+    --chart-2: 142 76% 48%;
+    --chart-3: 45 93% 58%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --radius: 0.5rem;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+      0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+      0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-glow: 0 0 20px rgba(6, 182, 212, 0.2);
+    --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 20% 98%;
+    --card: 222 40% 8%;
+    --card-foreground: 210 20% 98%;
+    --card-elevated: 222 35% 10%;
+    --popover: 222 40% 8%;
+    --popover-foreground: 210 20% 98%;
+    --primary: 186 100% 42%;
+    --primary-foreground: 222 47% 6%;
+    --primary-glow: 186 90% 55%;
+    --secondary: 142 76% 36%;
+    --secondary-foreground: 210 20% 98%;
+    --success: 142 76% 48%;
+    --warning: 45 93% 58%;
+    --danger: 0 72% 58%;
+    --muted: 215 16% 25%;
+    --muted-foreground: 217 10% 64%;
+    --accent: 186 100% 42%;
+    --accent-foreground: 222 47% 6%;
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 215 16% 18%;
+    --input: 215 16% 18%;
+    --ring: 186 100% 42%;
+    --sidebar: 222 45% 7%;
+    --sidebar-hover: 222 35% 10%;
+    --sidebar-active: 222 35% 12%;
+    --chart-1: 186 100% 42%;
+    --chart-2: 142 76% 48%;
+    --chart-3: 45 93% 58%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.35),
+      0 2px 4px -1px rgba(0, 0, 0, 0.25);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4),
+      0 4px 6px -2px rgba(0, 0, 0, 0.3);
+    --shadow-glow: 0 0 20px rgba(6, 182, 212, 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .metric-card {
+    @apply bg-card-elevated border border-border rounded-lg p-4 transition-all duration-300;
+    box-shadow: var(--shadow-md);
+  }
+
+  .metric-card:hover {
+    @apply border-primary/40;
+    box-shadow: var(--shadow-lg), var(--shadow-glow);
+    transform: translateY(-2px);
+  }
+
+  .sidebar-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg cursor-pointer transition-all;
+    transition-duration: 200ms;
+  }
+
+  .sidebar-item:hover {
+    @apply bg-sidebar-hover;
+  }
+
+  .sidebar-item.active {
+    @apply bg-sidebar-active;
+  }
+
+  .sidebar-item.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 60%;
+    background: hsl(var(--primary));
+    border-radius: 0 4px 4px 0;
+  }
+
+  .status-badge {
+    @apply px-3 py-1 rounded-full text-xs font-medium inline-flex items-center gap-1;
+  }
+
+  .status-badge.success {
+    @apply bg-success/20 text-success;
+  }
+
+  .status-badge.warning {
+    @apply bg-warning/20 text-warning;
+  }
+
+  .status-badge.danger {
+    @apply bg-danger/20 text-danger;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.delay-500 {
+  animation-delay: 0.5s;
+}
+
+.delay-1000 {
+  animation-delay: 1s;
+}
+
+.leaflet-container {
+  background: hsl(var(--card));
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.leaflet-popup-content-wrapper {
+  background: hsl(var(--card-elevated));
+  color: hsl(var(--foreground));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+}
+
+.leaflet-popup-tip {
+  background: hsl(var(--card-elevated));
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--muted)) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted));
+  border-radius: 3px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground));
+}
+
+.scrollbar-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}
+
+@layer base {
+  [data-debug-wrapper="true"] {
+    display: contents !important;
+  }
+
+  [data-debug-wrapper="true"] > * {
+    margin-left: inherit;
+    margin-right: inherit;
+    margin-top: inherit;
+    margin-bottom: inherit;
+    padding-left: inherit;
+    padding-right: inherit;
+    padding-top: inherit;
+    padding-bottom: inherit;
+    column-gap: inherit;
+    row-gap: inherit;
+    gap: inherit;
+    border-left-width: inherit;
+    border-right-width: inherit;
+    border-top-width: inherit;
+    border-bottom-width: inherit;
+    border-left-style: inherit;
+    border-right-style: inherit;
+    border-top-style: inherit;
+    border-bottom-style: inherit;
+    border-left-color: inherit;
+    border-right-color: inherit;
+    border-top-color: inherit;
+    border-bottom-color: inherit;
+  }
+}
