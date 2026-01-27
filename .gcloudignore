@@ -1,0 +1,54 @@
+# Git files
+.git
+.gitignore
+
+# Node modules
+frontend/node_modules/
+node_modules/
+
+# Build artifacts
+frontend/build/
+build/
+
+# Development files
+frontend/src/**/*.test.js
+frontend/src/**/*.spec.js
+
+# Documentation
+*.md
+!README.md
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment files (will be set in Cloud Run)
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Docker files for local development
+docker-compose.yml
+Dockerfile.dev
+frontend/Dockerfile
+frontend/Dockerfile.dev
+
+# Memory and temp files
+memory/
+.emergent/
+tests/
+test_result.md
+backend/

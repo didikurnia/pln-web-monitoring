@@ -1,0 +1,56 @@
+steps:
+  # Build the container image
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - "build"
+      - "-t"
+      - "gcr.io/$PROJECT_ID/pln-web-monitoring:$COMMIT_SHA"
+      - "-t"
+      - "gcr.io/$PROJECT_ID/pln-web-monitoring:latest"
+      - "."
+
+  # Push the container image to Container Registry
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - "push"
+      - "gcr.io/$PROJECT_ID/pln-web-monitoring:$COMMIT_SHA"
+
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - "push"
+      - "gcr.io/$PROJECT_ID/pln-web-monitoring:latest"
+
+  # Deploy container image to Cloud Run
+  - name: "gcr.io/google.com/cloudsdktool/cloud-sdk"
+    entrypoint: gcloud
+    args:
+      - "run"
+      - "deploy"
+      - "pln-web-monitoring"
+      - "--image"
+      - "gcr.io/$PROJECT_ID/pln-web-monitoring:$COMMIT_SHA"
+      - "--region"
+      - "asia-southeast2" # Change to your preferred region (Jakarta)
+      - "--platform"
+      - "managed"
+      - "--allow-unauthenticated"
+      - "--port"
+      - "8080"
+      - "--memory"
+      - "512Mi"
+      - "--cpu"
+      - "1"
+      - "--max-instances"
+      - "10"
+      - "--min-instances"
+      - "0"
+
+images:
+  - "gcr.io/$PROJECT_ID/pln-web-monitoring:$COMMIT_SHA"
+  - "gcr.io/$PROJECT_ID/pln-web-monitoring:latest"
+
+options:
+  machineType: "N1_HIGHCPU_8"
+  logging: CLOUD_LOGGING_ONLY
+
+timeout: 1200s # 20 minutes
