@@ -119,14 +119,14 @@ docker run -it -p 3000:3000 -v $(pwd)/src:/app/src --name pln-frontend-dev pln-f
 
 #### Prerequisites:
 
-- **Node.js** (v18.x or higher) - [Download](https://nodejs.org/)
+- **Node.js** (v20.x or higher) - [Download](https://nodejs.org/)
 - **Yarn** (v1.22.x) - Package manager
 - **Git** - For cloning the repository
 
 #### Check your installations:
 
 ```bash
-node --version    # Should be v18.x or higher
+node --version    # Should be v20.x or higher
 yarn --version    # Should be 1.22.x
 git --version
 ```

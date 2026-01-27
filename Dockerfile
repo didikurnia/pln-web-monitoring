@@ -1,5 +1,5 @@
 # Build stage
-FROM node:18-alpine AS build
+FROM node:20-alpine AS build
 
 # Install build dependencies for node-gyp
 RUN apk add --no-cache python3 make g++
@@ -8,10 +8,10 @@ RUN apk add --no-cache python3 make g++
 WORKDIR /app
 
 # Copy package files from frontend directory
-COPY frontend/package.json frontend/package-lock.json* ./
+COPY frontend/package.json ./
 
-# Install dependencies using npm (more reliable cross-platform)
-RUN npm ci --only=production || npm install --legacy-peer-deps
+# Install ALL dependencies (not just production - needed for build)
+RUN npm install --legacy-peer-deps --network-timeout 100000
 
 # Copy frontend source files
 COPY frontend/ ./
