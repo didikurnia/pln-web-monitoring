@@ -4,11 +4,11 @@ FROM node:18-alpine AS build
 # Set working directory
 WORKDIR /app
 
-# Copy package files
-COPY package.json yarn.lock ./
+# Copy only package.json (ignore yarn.lock to avoid version conflicts)
+COPY package.json ./
 
-# Install dependencies
-RUN yarn install --frozen-lockfile
+# Install dependencies from scratch  
+RUN yarn install --network-timeout 100000 --ignore-engines
 
 # Copy source files
 COPY . .

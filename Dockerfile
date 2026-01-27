@@ -8,17 +8,17 @@ RUN apk add --no-cache python3 make g++
 WORKDIR /app
 
 # Copy package files from frontend directory
-COPY frontend/package.json frontend/yarn.lock* ./
+COPY frontend/package.json frontend/package-lock.json* ./
 
-# Install dependencies
-# Remove --frozen-lockfile to avoid platform compatibility issues
-RUN yarn install --network-timeout 100000
+# Install dependencies using npm (more reliable cross-platform)
+RUN npm ci --only=production || npm install --legacy-peer-deps
 
 # Copy frontend source files
 COPY frontend/ ./
 
 # Build the application
-RUN yarn build
+ENV NODE_ENV=production
+RUN npm run build
 
 # Production stage - Cloud Run optimized
 FROM nginx:alpine
