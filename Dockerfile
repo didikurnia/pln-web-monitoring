@@ -10,15 +10,16 @@ WORKDIR /app
 # Copy package files from frontend directory
 COPY frontend/package.json ./
 
-# Install ALL dependencies (not just production - needed for build)
-RUN npm install --legacy-peer-deps
+# Install dependencies using yarn (project uses yarn, not npm)
+# Don't copy yarn.lock to allow fresh dependency resolution
+RUN yarn install --ignore-engines --network-concurrency 1
 
 # Copy frontend source files
 COPY frontend/ ./
 
 # Build the application
 ENV NODE_ENV=production
-RUN npm run build
+RUN yarn build
 
 # Production stage - Cloud Run optimized
 FROM nginx:alpine
