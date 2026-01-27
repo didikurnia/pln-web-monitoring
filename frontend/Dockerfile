@@ -8,7 +8,7 @@ WORKDIR /app
 COPY package.json ./
 
 # Install dependencies from scratch  
-RUN yarn install --network-timeout 100000 --ignore-engines
+RUN yarn install --ignore-engines
 
 # Copy source files
 COPY . .

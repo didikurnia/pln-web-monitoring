@@ -11,7 +11,7 @@ WORKDIR /app
 COPY frontend/package.json ./
 
 # Install ALL dependencies (not just production - needed for build)
-RUN npm install --legacy-peer-deps --network-timeout 100000
+RUN npm install --legacy-peer-deps
 
 # Copy frontend source files
 COPY frontend/ ./
