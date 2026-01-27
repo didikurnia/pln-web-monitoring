@@ -1,14 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { Button } from '../components/ui/button';
 import { Card } from '../components/ui/card';
-import { ArrowLeft, Zap, Activity, Power, TrendingUp } from 'lucide-react';
+import { ArrowLeft, Zap, Activity, Power, TrendingUp, Settings, Layers } from 'lucide-react';
 import { LineChart, Line, AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceLine } from 'recharts';
+import SchemesOverview from './SchemesOverview';
+import SubSistemOverview from './SubSistemOverview';
 
 export default function RegionOverview({ region, onBack }) {
   const [currentData, setCurrentData] = useState([]);
   const [frequencyData, setFrequencyData] = useState([]);
   const [loadData, setLoadData] = useState([]);
   const [powerGenData, setPowerGenData] = useState([]);
+  const [currentView, setCurrentView] = useState('overview'); // 'overview', 'schemes', 'subsistem'
 
   // Generate mock data
   useEffect(() => {
@@ -84,6 +87,15 @@ export default function RegionOverview({ region, onBack }) {
     return null;
   };
 
+  // Handle navigation
+  if (currentView === 'schemes') {
+    return <SchemesOverview region={region} onBack={() => setCurrentView('overview')} />;
+  }
+
+  if (currentView === 'subsistem') {
+    return <SubSistemOverview region={region} onBack={() => setCurrentView('overview')} />;
+  }
+
   return (
     <div className="flex flex-col h-full overflow-hidden bg-gradient-to-br from-background via-card/30 to-background">
       {/* Header */}
@@ -130,6 +142,32 @@ export default function RegionOverview({ region, onBack }) {
               <span className="text-lg font-semibold text-success">MW</span>
             </div>
           </Card>
+        </div>
+
+        {/* Navigation Buttons */}
+        <div className="flex gap-2 flex-shrink-0">
+          <Button
+            onClick={() => setCurrentView('schemes')}
+            variant="outline"
+            className="flex-1 h-12 bg-card-elevated/80 border-border hover:bg-primary/10 hover:border-primary transition-all group"
+          >
+            <Settings className="w-4 h-4 mr-2 text-primary group-hover:scale-110 transition-transform" />
+            <div className="flex flex-col items-start">
+              <span className="text-xs font-bold text-foreground">Schemes Overview</span>
+              <span className="text-[10px] text-muted-foreground">View power generation schemes</span>
+            </div>
+          </Button>
+          <Button
+            onClick={() => setCurrentView('subsistem')}
+            variant="outline"
+            className="flex-1 h-12 bg-card-elevated/80 border-border hover:bg-success/10 hover:border-success transition-all group"
+          >
+            <Layers className="w-4 h-4 mr-2 text-success group-hover:scale-110 transition-transform" />
+            <div className="flex flex-col items-start">
+              <span className="text-xs font-bold text-foreground">Sub Sistem Overview</span>
+              <span className="text-[10px] text-muted-foreground">Monitor subsystem health</span>
+            </div>
+          </Button>
         </div>
 
         {/* Charts Grid - 2x2 fills remaining space */}
